@@ -2,136 +2,93 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>jpg</title>
   <link rel="stylesheet" href="css/jpg.css" />
 </head>
+
 <body>
-<!-- XP-style info window for JPG page -->
-<div class="jpg-window">
-  <div class="jpg-title-bar">
 
-    <div class="jpg-title-text">
-      <img src="images/jpg-icon.png" alt="jpg icon">
-      <span>35mm Film</span>
+  <!-- ===========================================
+       01. Gallery Introduction
+       =========================================== -->
+
+  <div class="jpg-window">
+    <div class="jpg-title-bar">
+
+      <div class="jpg-title-text">
+        <img src="images/jpg-icon.png" alt="jpg icon">
+        <span>35mm Film</span>
+      </div>
+
+      <div class="jpg-title-controls">
+        <button class="jpg-btn jpg-min" aria-label="Minimize"></button>
+        <button class="jpg-btn jpg-max" aria-label="Maximize"></button>
+        <button class="jpg-btn jpg-close" aria-label="Close"></button>
+      </div>
+
     </div>
 
-    <div class="jpg-title-controls">
-      <button class="jpg-btn jpg-min" aria-label="Minimize"></button>
-      <button class="jpg-btn jpg-max" aria-label="Maximize"></button>
-      <button class="jpg-btn jpg-close" aria-label="Close"></button>
+    <div class="jpg-window-body">
+      <p>
+        This gallery brings together moments seen through the mismatched lenses I’ve collected while thrifting.
+        Shot on 35mm film, these images explore shape, texture, and the tension between emptiness and clutter,
+        letting the world reveal itself in quiet fragments. Each frame is a glimpse through my eye as I move
+        through the beauty of simplicity and subtlety.
+      </p>
     </div>
-
   </div>
 
-  <div class="jpg-window-body">
-    <p>
-      This gallery brings together moments seen through the mismatched lenses I’ve collected while thrifting. 
-      Shot on 35mm film, these images explore shape, texture, and the tension between emptiness and clutter, 
-      letting the world reveal itself in quiet fragments. Each frame is a glimpse through my eye as I move 
-      through the beauty of simplicity and subtlety.
-    </p>
-  </div>
-</div>
+  <!-- ===========================================
+       02. Photo Gallery
+       =========================================== -->
 
   <div class="gallery">
-    <div class="photo">
-      <img src="images/jpg/film001.jpg" alt="Film 1">
-    </div>
-    <div class="photo">
-      <img src="images/jpg/film002.jpg" alt="Film 2">
-    </div>
-    <div class="photo">
-      <img src="images/jpg/film003.jpg" alt="Film 3">
-    </div>
-    <div class="photo">
-      <img src="images/jpg/film004.jpg" alt="Film 4">
-    </div>
-    <div class="photo">
-      <img src="images/jpg/film005.jpg" alt="Film 5">
-    </div>
-    <div class="photo">
-      <img src="images/jpg/film006.jpg" alt="Film 6">
-    </div>
-    <div class="photo">
-      <img src="images/jpg/film007.jpg" alt="Film 7">
-    </div>
-    <div class="photo">
-      <img src="images/jpg/film008.jpg" alt="Film 8">
-    </div> 
-     <div class="photo">
-      <img src="images/jpg/film009.jpg" alt="Film 9">
-    </div>
-    <div class="photo">
-      <img src="images/jpg/film010.jpg" alt="Film 10">
-    </div>
-    <div class="photo">
-      <img src="images/jpg/film011.jpg" alt="Film 11">
-    </div>
-    <div class="photo">
-      <img src="images/jpg/film012.jpg" alt="Film 12">
-    </div> 
-      <div class="photo">
-      <img src="images/jpg/film013.jpg" alt="Film 13">
-    </div>
-    <div class="photo">
-      <img src="images/jpg/film014.jpg" alt="Film 14">
-    </div>
-    <div class="photo">
-      <img src="images/jpg/film015.jpg" alt="Film 15">
-    </div>
-    <div class="photo">
-      <img src="images/jpg/film016.jpg" alt="Film 16">
-    </div>
-      <div class="photo">
-      <img src="images/jpg/film017.jpg" alt="Film 17">
-    </div>
-    <div class="photo">
-      <img src="images/jpg/film018.jpg" alt="Film 18">
-    </div>
-    <div class="photo">
-      <img src="images/jpg/film019.jpg" alt="Film 19">
-    </div>
-    <div class="photo">
-      <img src="images/jpg/film020.jpg" alt="Film 20">
-    </div>
-     <div class="photo">
-      <img src="images/jpg/film021.jpg" alt="Film 21">
-    </div>
-    <div class="photo">
-      <img src="images/jpg/film022.jpg" alt="Film 22">
-    </div>
-    <div class="photo">
-      <img src="images/jpg/film023.jpg" alt="Film 23">
-    </div>
-    <div class="photo">
-      <img src="images/jpg/film024.jpg" alt="Film 24">
-    </div>
-    <div class="photo">
-      <img src="images/jpg/film025.jpg" alt="Film 25">
-    </div>
-    <div class="photo">
-      <img src="images/jpg/film026.jpg" alt="Film 26">
-    </div>
-    <div class="photo">
-      <img src="images/jpg/film027.jpg" alt="Film 27">
-    </div>
-    <div class="photo">
-      <img src="images/jpg/film028.jpg" alt="Film 28">
-    </div>
-    <div class="photo">
-      <img src="images/jpg/film029.jpg" alt="Film 29">
-    </div>
-    <div class="photo">
-      <img src="images/jpg/film030.jpg" alt="Film 30">
-    </div>
-  </div>
-    
-  <!-- Lightbox overlay for JPG page -->
-  <div id="lightbox" class="lightbox" hidden>
-    <img src="" alt="Full-size preview">
+    <img src="images/jpg/film001.jpg" alt="Film 1">
+    <img src="images/jpg/film002.jpg" alt="Film 2">
+    <img src="images/jpg/film003.jpg" alt="Film 3">
+    <img src="images/jpg/film004.jpg" alt="Film 4">
+    <img src="images/jpg/film005.jpg" alt="Film 5">
+    <img src="images/jpg/film006.jpg" alt="Film 6">
+    <img src="images/jpg/film007.jpg" alt="Film 7">
+    <img src="images/jpg/film008.jpg" alt="Film 8">
+    <img src="images/jpg/film009.jpg" alt="Film 9">
+    <img src="images/jpg/film010.jpg" alt="Film 10">
+    <img src="images/jpg/film011.jpg" alt="Film 11">
+    <img src="images/jpg/film012.jpg" alt="Film 12">
+    <img src="images/jpg/film013.jpg" alt="Film 13">
+    <img src="images/jpg/film014.jpg" alt="Film 14">
+    <img src="images/jpg/film015.jpg" alt="Film 15">
+    <img src="images/jpg/film016.jpg" alt="Film 16">
+    <img src="images/jpg/film017.jpg" alt="Film 17">
+    <img src="images/jpg/film018.jpg" alt="Film 18">
+    <img src="images/jpg/film019.jpg" alt="Film 19">
+    <img src="images/jpg/film020.jpg" alt="Film 20">
+    <img src="images/jpg/film021.jpg" alt="Film 21">
+    <img src="images/jpg/film022.jpg" alt="Film 22">
+    <img src="images/jpg/film023.jpg" alt="Film 23">
+    <img src="images/jpg/film024.jpg" alt="Film 24">
+    <img src="images/jpg/film025.jpg" alt="Film 25">
+    <img src="images/jpg/film026.jpg" alt="Film 26">
+    <img src="images/jpg/film027.jpg" alt="Film 27">
+    <img src="images/jpg/film028.jpg" alt="Film 28">
+    <img src="images/jpg/film029.jpg" alt="Film 29">
+    <img src="images/jpg/film030.jpg" alt="Film 30">
   </div>
 
+  <!-- ===========================================
+       03. Lightbox
+       =========================================== -->
+
+  <div id="lightbox" class="lightbox" hidden>
+    <img alt="Full-size preview">
+  </div>
+
+  <!-- ===========================================
+       04. Scripts
+       =========================================== -->
+
   <script src="js/jpg.js"></script>
+
 </body>
 </html>
