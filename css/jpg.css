@@ -32,130 +32,39 @@ html, body {
 }
 
 /* ===========================================
-   XP-style JPG Window 
+   03. Gallery Introduction
    =========================================== */
-.jpg-window {
-  width: 600px;
-  max-width: 90%;
-  margin: 20px auto;
-  background: #ece9d8;
-  border-radius: 8px 8px 0 0;
-  overflow: hidden;
 
-  /* thick XP border */
-  border-left: 3px solid #003cba;
-  border-right: 3px solid #003cba;
-  border-bottom: 3px solid #003cba;
-
-  box-shadow:
-    inset -1px -1px #00138c,
-    inset 1px 1px #0831d9,
-    inset -2px -2px #001ea0,
-    inset 2px 2px #166aee,
-    inset -3px -3px #003bda,
-    inset 3px 3px #0855dd;
+.gallery-intro {
+  box-sizing: border-box;
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 60px 30px 30px;
+  font-family: "Trebuchet MS", Tahoma, sans-serif;
 }
 
-/* Title Bar */
-.jpg-title-bar {
-  background: linear-gradient(
-    180deg,
-    rgba(9,151,255,1) 0%,
-    rgba(0,83,238,1) 8%,
-    rgba(0,80,238,1) 40%,
-    rgba(0,102,255,1) 88%,
-    rgba(0,102,255,1) 93%,
-    rgba(0,91,255,1) 95%,
-    rgba(0,61,215,1) 96%,
-    rgba(0,61,215,1) 100%
-  );
-  height: 28px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 3px 5px;
-  color: white;
-  text-shadow: 1px 1px #0f1089;
-  font-family: "Trebuchet MS";
-  font-size: 13px;
+.gallery-intro h1 {
+  margin: 0;
+  font-size: clamp(32px, 6vw, 64px);
+  font-weight: 700;
+  letter-spacing: -1px;
+  color: #fff;
 }
 
-/* Title Text */
-.jpg-title-text {
-  display: flex;
-  align-items: center;
-  gap: 6px;
+.intro-accent {
+  width: 60px;
+  height: 4px;
+  margin: 16px 0 24px;
+  background: #6BAD64;
 }
 
-.jpg-title-text img {
-  width: 16px;
-  height: 16px;
-}
-
-/* Controls container */
-.jpg-title-controls {
-  display: flex;
-  gap: 2px;
-}
-
-/* XP Buttons */
-.jpg-btn {
-  width: 21px;
-  height: 21px;
-  border: 1px solid white;
-  border-radius: 2px;
-  cursor: pointer;
-  position: relative;
-  padding: 0;
-  transition: 0.1s ease-in-out;
-  box-shadow: inset 0 0 1px rgba(255,255,255,0.6);
-}
-
-/* Minimize + Maximize: XP blue */
-.jpg-min,
-.jpg-max {
-  background: linear-gradient(to bottom,
-    rgba(9,151,255,1) 0%,
-    rgba(0,83,238,1) 40%,
-    rgba(0,61,215,1) 100%);
-}
-
-/* Close: XP red */
-.jpg-close {
-  background: linear-gradient(to bottom, #ff4c4c 0%, #cc0000 70%);
-}
-
-/* Symbols */
-.jpg-min::before,
-.jpg-max::before,
-.jpg-close::before {
-  color: white;
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  font-weight: bold;
-  font-family: Tahoma;
-  text-align: center;
-  line-height: 20px;
-  font-size: 12px;
-}
-
-.jpg-min::before { content: "_"; top: -2px; }
-.jpg-max::before { content: "☐"; font-size: 11px; }
-.jpg-close::before { content: "✕"; }
-
-/* Button hover/press */
-.jpg-btn:hover { filter: brightness(1.2); }
-.jpg-btn:active { filter: brightness(0.9); transform: translateY(1px); }
-
-/* Window body */
-.jpg-window-body {
-  padding: 15px;
-  font-size: 14px;
-  line-height: 1.4;
-  color: black;
-  font-family: Tahoma, sans-serif; 
+.gallery-intro p {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.8;
+  color: #d0d0d0;
+  padding-bottom: 30px;
+  border-bottom: 1px solid #3B5D7E;
 }
 
 /* ============================
