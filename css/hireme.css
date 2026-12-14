@@ -1,88 +1,176 @@
-/* ==========================
-   HIRE PAGE — Windows XP Style
-   ========================== */
+/* ===========================================
+   00. Typography
+   =========================================== */
+
 body {
-  margin: 0;
-  font-family: Tahoma, sans-serif;
-  background: #ece9d8;
-  color: #111;
+  font-family: var(--font-body);
+  font-weight: 400;
 }
 
-/* Banner */
+h1, h2, h3 {
+  font-family: var(--font-heading);
+  font-weight: 500;
+}
+
+.xp-tabs .tab {
+  font-family: var(--font-body);
+  font-weight: 500;
+}
+
+
+/* ===========================================
+   01. Page Styling
+   =========================================== */
+
+html {
+  scrollbar-gutter: stable;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: #ece9d8;
+  color: #222222;
+}
+
+
+/* ===========================================
+   02. Banner
+   =========================================== */
+
 .banner img {
+  display: block;
   width: 100%;
-  height: 25vw;       /* scales with screen width */
-  max-height: 350px;  /* prevents it from getting too huge */
+  height: 25vw;
+  max-height: 350px;
   object-fit: cover;
 }
 
-/* XP Tabs */
+
+/* ===========================================
+   03. Navigation Tabs
+   =========================================== */
+
 .xp-tabs {
-  display: flex;
-  justify-content: center;
-  background: #d4d0c8;
-  border-bottom: 2px solid #7f9db9;
-  padding: 4px 0;
-  box-shadow: inset 1px 1px #fff, inset -1px -1px #808080;
-}
-.xp-tabs .tab {
-  background: linear-gradient(to bottom, #ffffff, #d6e3f0);
-  border: 1px solid #7f9db9;
-  border-radius: 3px;
-  padding: 6px 20px;
-  margin: 0 4px;
-  font-size: 13px;
-  cursor: pointer;
-  transition: all 0.1s ease-in-out;
-}
-.xp-tabs .tab:hover {
-  background: linear-gradient(to bottom, #f6f9ff, #bcd2ff);
-}
-.xp-tabs .tab.active {
-  background: linear-gradient(to bottom, #bcd2ff, #8cb2ff);
-  border-top: 2px solid #003cba;
-  border-left: 2px solid #003cba;
-  border-bottom: 2px solid #ffffff;
-  font-weight: bold;
-  transform: translateY(1px);
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  padding: 12px;
+  background: #ece9d8;
+  border-bottom: 1px solid #3B5D7E;
 }
 
-/* Tab content */
+.xp-tabs .tab {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  min-height: 44px;
+  padding: 8px 4px;
+  background: transparent;
+  color: #222222;
+  border-radius: 6px;
+  font-size: 15px;
+  text-align: center;
+  cursor: pointer;
+  transition: background-color 0.15s ease,
+              color 0.15s ease;
+}
+
+.xp-tabs .tab:hover {
+  background: #d6e3f4;
+}
+
+.xp-tabs .tab.active {
+  background: #52934F;
+  color: #ffffff;
+}
+
+
+/* ===========================================
+   04. Tab Content
+   =========================================== */
+
 .tab-content {
   padding: 20px;
   max-width: 1200px;
   margin: 0 auto;
 }
+
 .tab-section {
   display: none;
 }
+
 .tab-section.active {
   display: block;
 }
 
-/* Services box */
+
+/* ===========================================
+   05. Services Card
+   =========================================== */
+
 .services-box {
-  background: white;
-  border: 1px solid #7f9db9;
-  border-radius: 4px;
-  padding: 20px;
-  box-shadow: 2px 2px 5px rgba(0,0,0,0.2);
+  box-sizing: border-box;
+  max-width: 800px;
+  margin: 20px auto;
+  padding: 30px;
+  background: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
 }
 
-/* Masonry Galleries */
+.services-box h2 {
+  margin: 0;
+  font-size: clamp(32px, 6vw, 48px);
+  letter-spacing: -1px;
+  color: #222222;
+}
+
+.intro-accent {
+  width: 60px;
+  height: 4px;
+  margin: 16px 0 24px;
+  background: #6BAD64;
+}
+
+.services-box p {
+  margin: 0 0 20px;
+  font-size: 16px;
+  line-height: 1.8;
+  color: #333333;
+}
+
+.services-box p:last-child {
+  margin-bottom: 0;
+}
+
+
+/* ===========================================
+   06. Masonry Photo Galleries
+   =========================================== */
+
 .gallery {
   column-count: 1;
   column-gap: 10px;
 }
 
 @media (min-width: 600px) {
-  .gallery { column-count: 2; }
+  .gallery {
+    column-count: 2;
+  }
 }
+
 @media (min-width: 900px) {
-  .gallery { column-count: 3; }
+  .gallery {
+    column-count: 3;
+  }
 }
+
 @media (min-width: 1200px) {
-  .gallery { column-count: 4; }
+  .gallery {
+    column-count: 4;
+  }
 }
 
 .gallery img {
@@ -92,14 +180,19 @@ body {
   border-radius: 3px;
   cursor: pointer;
   transition: transform 0.1s ease;
-  break-inside: avoid; /* prevents breaking in columns */
+  break-inside: avoid;
   display: block;
 }
+
 .gallery img:hover {
   transform: scale(1.02);
 }
 
-/* Lightbox overlay */
+
+/* ===========================================
+   07. Lightbox
+   =========================================== */
+
 .lightbox {
   position: fixed;
   top: 0;
@@ -107,36 +200,40 @@ body {
   width: 100%;
   height: 100%;
   background: rgba(10, 10, 10, 0.8);
-  display: none; /* hidden by default */
+  display: none;
   justify-content: center;
   align-items: center;
   backdrop-filter: blur(6px);
   z-index: 9999;
 }
+
 .lightbox img {
   max-width: 90%;
   max-height: 90%;
   border: 4px solid white;
-  box-shadow: 0 0 15px rgba(0,0,0,0.4);
+  box-shadow: 0 0 15px rgba(0, 0, 0, 0.4);
 }
+
 .lightbox:not([hidden]) {
   display: flex;
 }
 
-/* ==========================
-   Video Embeds Tab
-   ========================== */
+
+/* ===========================================
+   08. Video Gallery
+   =========================================== */
+
 .video-embeds {
   display: flex;
   flex-direction: column;
-  gap: 20px;     /* spacing between videos */
+  gap: 20px;
   margin-top: 10px;
 }
 
 .video-frame {
   position: relative;
   width: 100%;
-  aspect-ratio: 16 / 9;   /* keeps proper video shape */
+  aspect-ratio: 16 / 9;
   border: 1px solid #7f9db9;
   border-radius: 4px;
   overflow: hidden;
@@ -146,4 +243,31 @@ body {
   width: 100%;
   height: 100%;
   display: block;
+}
+
+
+/* ===========================================
+   09. Responsive Layout
+   =========================================== */
+
+@media (max-width: 600px) {
+
+  .xp-tabs {
+    gap: 4px;
+    padding: 8px;
+  }
+
+  .xp-tabs .tab {
+    font-size: 13px;
+  }
+
+  .tab-content {
+    padding: 15px;
+  }
+
+  .services-box {
+    margin: 10px auto;
+    padding: 20px;
+  }
+
 }
