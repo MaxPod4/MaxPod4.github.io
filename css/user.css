@@ -1,23 +1,44 @@
-/* =============================
-   Page base
-   ============================= */
+/* ===========================================
+   00. Typography
+   =========================================== */
+
+body {
+  font-family: var(--font-body);
+  font-weight: 400;
+}
+
+h1, h2, h3 {
+  font-family: var(--font-heading);
+  font-weight: 500;
+}
+
+
+/* ===========================================
+   01. Page Styling
+   =========================================== */
+
 html, body {
   margin: 0;
   padding: 0;
   background: #ece9d8;
-  font-family: Tahoma, sans-serif;
+  color: #222222;
+}
+
+body {
   display: flex;
   flex-direction: column;
   align-items: center;
 }
 
-/* =============================
-   Headshot + Logo row (outside the window)
-   ============================= */
+
+/* ===========================================
+   02. Profile Images
+   =========================================== */
+
 .header-wrapper {
   margin-top: 30px;
   display: flex;
-  flex-direction: row;         /* side by side */
+  flex-direction: row;
   align-items: center;
   justify-content: center;
   gap: 24px;
@@ -26,206 +47,67 @@ html, body {
 .headshot {
   width: 220px;
   height: 220px;
-  border-radius: 50%;          /* circle */
+  border-radius: 50%;
   object-fit: cover;
   border: 2px solid #7f9db9;
 }
 
 .logo {
-  height: 240px;               /* your chosen size */
+  height: 240px;
   width: auto;
+  max-width: 90vw;
   object-fit: contain;
 }
 
-/* =============================
-   XP-style About window (text + buttons only)
-   ============================= */
-.about-window {
-  width: min(750px, 95vw);  /* desktop: up to 750px, mobile: never wider than viewport */
-  margin-top: 25px;
-  background: #ece9d8;
-  border-radius: 8px 8px 0 0;
-  overflow: hidden;
 
-  /* XP-style blue bevel — same family as your desktop windows */
-  box-shadow:
-    inset -1px -1px #00138c,
-    inset 1px 1px #0831d9,
-    inset -2px -2px #001ea0,
-    inset 2px 2px #166aee,
-    inset -3px -3px #003bda,
-    inset 3px 3px #0855dd;
+/* ===========================================
+   03. About Me Introduction
+   =========================================== */
+
+.about-intro {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 30px 30px 60px;
 }
 
-/* =============================
-   Title bar (XP blue)
-   ============================= */
-.about-title-bar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  height: 28px;
-  padding: 3px 5px;
-
-  background: linear-gradient(
-    180deg,
-    rgba(9,151,255,1) 0%,
-    rgba(0,83,238,1) 8%,
-    rgba(0,80,238,1) 40%,
-    rgba(0,102,255,1) 88%,
-    rgba(0,102,255,1) 93%,
-    rgba(0,91,255,1) 95%,
-    rgba(0,61,215,1) 96%,
-    rgba(0,61,215,1) 100%
-  );
-
-  color: white;
-  font-size: 13px;
-  text-shadow: 1px 1px #0f1089;
-  border-top-left-radius: 8px;
-  border-top-right-radius: 8px;
+.about-intro h1 {
+  margin: 0;
+  font-size: clamp(32px, 6vw, 64px);
+  letter-spacing: -1px;
+  color: #222222;
 }
 
-.about-title-text {
-  padding-left: 4px;
+.intro-accent {
+  width: 60px;
+  height: 4px;
+  margin: 16px 0 24px;
+  background: #6BAD64;
 }
 
-/* =============================
-   Control buttons (Min/Max/Close)
-   ============================= */
-.about-title-controls {
-  display: flex;
-  gap: 3px;
+.about-intro p {
+  margin: 0 0 20px;
+  font-size: 16px;
+  line-height: 1.8;
+  color: #333333;
 }
 
-.about-btn {
-  width: 21px;
-  height: 21px;
-  border-radius: 2px;
-  border: 1px solid white;
-  cursor: pointer;
-  padding: 0;
-
-  display: flex;                 /* center symbol inside */
-  align-items: center;
-  justify-content: center;
-
-  box-shadow: inset 0 0 1px rgba(255,255,255,0.6);
-  transition: all 0.1s;
+.about-intro p:last-child {
+  margin-bottom: 0;
+  padding-bottom: 30px;
+  border-bottom: 1px solid #3B5D7E;
 }
 
-/* Min/Max: XP blue buttons */
-.about-min,
-.about-max {
-  background: linear-gradient(
-    to bottom,
-    rgba(9,151,255,1) 0%,
-    rgba(0,83,238,1) 40%,
-    rgba(0,61,215,1) 100%
-  );
-}
 
-/* Close: XP red */
-.about-close {
-  background: linear-gradient(to bottom, #ff4c4c 0%, #cc0000 70%);
-}
+/* ===========================================
+   04. Responsive Layout
+   =========================================== */
 
-.about-btn:hover {
-  filter: brightness(1.2);
-}
-.about-btn:active {
-  filter: brightness(0.9);
-  transform: translateY(1px);
-}
-
-/* Centered glyphs inside buttons */
-.about-min::before,
-.about-max::before,
-.about-close::before {
-  color: white;
-  font-family: Tahoma, sans-serif;
-  font-weight: bold;
-  font-size: 12px;
-  content: "";
-}
-
-.about-min::before {
-  content: "_";
-  margin-top: -2px;
-}
-
-.about-max::before {
-  content: "☐";
-  font-size: 11px;
-}
-
-.about-close::before {
-  content: "✕";
-}
-
-/* =============================
-   Window body with XP BLUE side/bottom border
-   ============================= */
-.about-body {
-  background: #ece9d8;
-  padding: 14px;
-
-  /* Your request: side & bottom borders same blue tone as XP bar */
-  border-left: 4px solid #003cba;
-  border-right: 4px solid #003cba;
-  border-bottom: 4px solid #003cba;
-
-  max-height: 60vh;
-  overflow-y: auto;
-}
-
-/* White inner text box */
-.about-box {
-  background: white;
-  border: 2px solid #7f9db9;
-  padding: 14px;
-  font-size: 14px;
-  color: #000;
-  line-height: 1.6;
-}
-
-/* =============================
-   Social buttons under the text box
-   ============================= */
-.social-buttons {
-  margin-top: 14px;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-
-.xp-button {
-  display: inline-block;
-  padding: 4px 16px;
-  background: #d4d0c8;
-  border: 1px solid #7f9db9;
-  border-radius: 3px;
-  text-decoration: none;
-  color: #000;
-  font-size: 13px;
-  box-shadow: inset 1px 1px #ffffff, inset -1px -1px #808080;
-}
-
-.xp-button:hover {
-  background: #e6e3df;
-}
-
-.xp-button:active {
-  box-shadow: inset -1px -1px #ffffff, inset 1px 1px #808080;
-  transform: translateY(1px);
-}
-/* =============================
-   Mobile adjustments
-   ============================= */
 @media (max-width: 600px) {
   .header-wrapper {
     margin-top: 20px;
-    flex-direction: column;   /* stack headshot & logo vertically */
+    flex-direction: column;
     gap: 12px;
   }
 
@@ -238,12 +120,7 @@ html, body {
     height: 160px;
   }
 
-  .about-window {
-    width: 95vw;              /* keep it snug to the viewport on small screens */
-  }
-
-  .about-body {
-    max-height: 65vh;         /* a bit more room to breathe on tall phones */
+  .about-intro {
+    padding: 25px 20px 40px;
   }
 }
-
