@@ -4,65 +4,42 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>About Me</title>
-  <!-- Only this page's CSS; it’s self-contained -->
+
+  <!-- PodOS Typography System -->
+  <link rel="stylesheet" href="css/fonts.css" />
   <link rel="stylesheet" href="css/user.css" />
 </head>
 <body>
 
-  <!-- Headshot + Logo side by side, centered ABOVE the window -->
+  <!-- ===========================================
+       01. Profile Images
+       =========================================== -->
+
   <div class="header-wrapper">
     <img src="images/headshot.jpg" alt="Headshot" class="headshot" />
     <img src="images/logo.png" alt="Logo" class="logo" />
   </div>
 
-  <!-- XP-style window containing ONLY the text + buttons -->
-  <div class="about-window">
-    <div class="about-title-bar">
-      <div class="about-title-text">About Me</div>
-      <div class="about-title-controls">
-        <button class="about-btn about-min" aria-label="Minimize"></button>
-        <button class="about-btn about-max" aria-label="Maximize"></button>
-        <button class="about-btn about-close" aria-label="Close"></button>
-      </div>
-    </div>
+  <!-- ===========================================
+       02. About Me
+       =========================================== -->
 
-    <div class="about-body">
-      <div class="about-box">
-        <p>
-        Hi :D I’m Max Podhaisky <3, and I’m a digital content creator based in Seattle, WA. 
-        I’m passionate about creative storytelling, whether it’s through short-form video, portraits, concert photography, or 35mm film. 
-        I also love collaborating with other creatives to spotlight their talent and bring their ideas to life. 
-        </p>
-        <p>
-        If my work resonates with you, let’s connect so I can help tell your story.   
-        </p>
-      </div>
+  <main class="about-intro">
+    <h1>About Me</h1>
+    <div class="intro-accent"></div>
 
-      <div class="social-buttons">
-        <a href="mailto:maxpodhaisky@gmail.com" target="_blank" class="xp-button">Email</a>
-        <a href="https://www.instagram.com/maximpod/?hl=en" target="_blank" class="xp-button">Instagram</a>
-        <a href="https://www.tiktok.com/@moxpod" target="_blank" class="xp-button">TikTok</a>
-        <a href="https://www.youtube.com/@maxpodd" target="_blank" class="xp-button">Youtube</a>
-      </div>
-    </div>
-  </div>
+    <p>
+      Hi :D I’m Max Podhaisky &lt;3, and I’m a digital content creator based in Seattle, WA.
+      I’m passionate about creative storytelling, whether it’s through short-form video,
+      portraits, concert photography, or 35mm film.
+      I also love collaborating with other creatives to spotlight their talent
+      and bring their ideas to life.
+    </p>
 
-  <script>
-    // Close just closes this tab (works when opened via window.open from your desktop)
-    document.addEventListener("DOMContentLoaded", () => {
-      const closeBtn = document.querySelector(".about-close");
-      if (closeBtn) {
-        closeBtn.addEventListener("click", () => {
-          window.close();
-        });
-      }
-      // Min/Max are visual only
-      const minBtn = document.querySelector(".about-min");
-      const maxBtn = document.querySelector(".about-max");
-      if (minBtn) minBtn.addEventListener("click", () => {});
-      if (maxBtn) maxBtn.addEventListener("click", () => {});
-    });
-  </script>
+    <p>
+      If my work resonates with you, let’s connect so I can help tell your story.
+    </p>
+  </main>
+
 </body>
 </html>
-
