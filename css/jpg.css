@@ -54,13 +54,11 @@ html, body {
   max-width: 800px;
   margin: 0 auto;
   padding: 60px 30px 30px;
-  font-family: "Trebuchet MS", Tahoma, sans-serif;
 }
 
 .gallery-intro h1 {
   margin: 0;
   font-size: clamp(32px, 6vw, 64px);
-  font-weight: 700;
   letter-spacing: -1px;
   color: #fff;
 }
