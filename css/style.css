@@ -1,4 +1,96 @@
 /* ========================================================================
+   00. TYPOGRAPHY
+   ======================================================================== */
+
+/* Global Default */
+body {
+  font-family: var(--font-body);
+  font-weight: 400;
+}
+
+/* Desktop Application Labels */
+.icon span {
+  font-family: var(--font-body);
+  font-weight: 500;
+}
+
+/* Application Windows */
+.window {
+  font-family: var(--font-body);
+  font-weight: 400;
+}
+
+.title-bar {
+  font-family: var(--font-body);
+  font-weight: 500;
+}
+
+/* Start Button */
+.start-inner span {
+  font-family: var(--font-heading);
+  font-weight: 600;
+}
+
+/* Taskbar Applications */
+.taskbar-app {
+  font-family: var(--font-body);
+  font-weight: 500;
+}
+
+/* System Clock */
+.tray-clock {
+  font-family: var(--font-system);
+  font-weight: 400;
+}
+
+/* Start Menu */
+.start-menu-name {
+  font-family: var(--font-heading);
+  font-weight: 600;
+}
+
+.start-menu-subtitle {
+  font-family: var(--font-body);
+  font-weight: 400;
+}
+
+.start-menu-label {
+  font-family: var(--font-body);
+  font-weight: 600;
+}
+
+.start-menu-item {
+  font-family: var(--font-body);
+  font-weight: 500;
+}
+
+.start-menu-shutdown {
+  font-family: var(--font-body);
+  font-weight: 500;
+}
+
+/* Recycle Bin */
+.recycle-sidebar-title {
+  font-family: var(--font-body);
+  font-weight: 600;
+}
+
+.recycle-sidebar p,
+.recycle-files .file span {
+  font-family: var(--font-body);
+  font-weight: 400;
+}
+
+/* MaxyMail */
+.mail-input {
+  font-family: var(--font-body);
+}
+
+.mail-label {
+  font-weight: 600;
+}
+
+/* ========================================================================
    01. GLOBAL STYLES & DESKTOP
    ======================================================================== */
 html, body {
@@ -36,7 +128,6 @@ html, body {
 .icon span {
   display: block;
   margin-top: 4px;
-  font-family: Tahoma, sans-serif;
   font-size: 12px;
   color: white;
   text-shadow: 1px 1px 2px black;
@@ -68,7 +159,6 @@ html, body {
   border-radius: 8px 8px 0 0;
   overflow: hidden;
   z-index: 999;
-  font-family: "Trebuchet MS", Tahoma, sans-serif;
 
   /* Slate blue XP-style bevel */
   box-shadow:
@@ -124,8 +214,6 @@ html, body {
    ============================= */
 
 .title-bar {
-  font-family: "Trebuchet MS";
-
   background: linear-gradient(
     180deg,
     #83A3C0 0%,
@@ -442,14 +530,14 @@ html, body {
 
 /* Sidebar heading */
 .recycle-sidebar-title {
-  font: bold 12px Tahoma, sans-serif;
+  font-size: 12px;
   color: #315b8a;
   margin-bottom: 12px;
 }
 
 /* Sidebar text */
 .recycle-sidebar p {
-  font: 11px Tahoma, sans-serif;
+  font-size: 11px;
   color: #496f96;
   margin: 0;
 }
@@ -482,7 +570,7 @@ html, body {
 
 /* File names */
 .recycle-files .file span {
-  font: 11px Tahoma, sans-serif;
+  font-size: 11px;
   color: #000;
 }
 
@@ -525,7 +613,6 @@ html, body {
 
 .mail-label {
   width: 70px;
-  font-weight: bold;
 }
 
 .mail-input {
@@ -718,9 +805,7 @@ html, body {
 
 /* "Start" text – thicker, slightly bubbly */
 .start-inner span {
-  font-family: 'Fredoka', sans-serif;
   font-size: 16px;
-  font-weight: 700;
   color: #ffffff;
   text-shadow: 1px 1px 1px rgba(0,0,0,0.7);
   letter-spacing: 0.2px;
@@ -796,7 +881,6 @@ html, body {
   border-radius: 3px;
 
   color: white;
-  font-family: "Trebuchet MS", Tahoma, sans-serif;
   font-size: 12px;
 
   cursor: pointer;
@@ -883,7 +967,6 @@ html, body {
 
 /* XP-style clock */
 .tray-clock {
-  font-family: 'Space Mono', monospace;
   font-size: 12px;
   color: white;
   padding-left: 10px;
@@ -1029,16 +1112,13 @@ html, body {
 }
 
 .start-menu-name {
-  font-family: "Fredoka", sans-serif;
   font-size: 23px;
-  font-weight: 600;
   color: white;
 
   text-shadow: 1px 2px 2px rgba(0, 0, 0, 0.45);
 }
 
 .start-menu-subtitle {
-  font-family: "Trebuchet MS", sans-serif;
   font-size: 12px;
   color: #e3edf5;
 }
@@ -1076,9 +1156,7 @@ html, body {
 .start-menu-label {
   margin: 0 8px 10px;
 
-  font-family: "Trebuchet MS", sans-serif;
   font-size: 10px;
-  font-weight: bold;
 
   text-transform: uppercase;
   letter-spacing: 1px;
@@ -1107,9 +1185,7 @@ html, body {
   text-align: left;
   cursor: pointer;
 
-  font-family: "Trebuchet MS", sans-serif;
   font-size: 13px;
-  font-weight: 600;
   color: #243e56;
 
   transition:
@@ -1183,7 +1259,6 @@ html, body {
   border-radius: 3px;
 
   color: white;
-  font-family: "Trebuchet MS", sans-serif;
   font-size: 12px;
 
   cursor: pointer;
