@@ -66,10 +66,13 @@ body {
 
 .about-intro {
   box-sizing: border-box;
-  width: 100%;
+  width: calc(100% - 40px);
   max-width: 800px;
-  margin: 0 auto;
-  padding: 30px 30px 60px;
+  margin: 30px auto 40px;
+  padding: 30px;
+  background: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
 }
 
 .about-intro h1 {
