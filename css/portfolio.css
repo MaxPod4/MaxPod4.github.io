@@ -144,6 +144,14 @@ html, body {
   align-items: start;
 }
 
+.media-grid-three {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.media-split + .media-grid {
+  margin-top: 24px;
+}
+
 .media-split {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr);
@@ -208,6 +216,10 @@ html, body {
   aspect-ratio: 3 / 2;
 }
 
+.photo-portrait-tall {
+  aspect-ratio: 2 / 3;
+}
+
 /* ===========================================
    07. Project Tags
    =========================================== */
@@ -257,5 +269,9 @@ html, body {
     max-width: 360px;
     margin: 0 auto;
   }
-
+   
+  .media-grid-three {
+    grid-template-columns: 1fr;
+  }
+   
 }
