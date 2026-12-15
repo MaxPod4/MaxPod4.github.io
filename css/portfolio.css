@@ -1,0 +1,233 @@
+/* ===========================================
+   00. Typography
+   =========================================== */
+
+body {
+  font-family: var(--font-body);
+  font-weight: 400;
+}
+
+h1, h2, h3 {
+  font-family: var(--font-heading);
+  font-weight: 500;
+}
+
+.project-label {
+  font-family: var(--font-system);
+  font-weight: 400;
+}
+
+
+/* ===========================================
+   01. Page Styling
+   =========================================== */
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: #ece9d8;
+  color: #222222;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+
+/* ===========================================
+   02. Portfolio Introduction
+   =========================================== */
+
+.portfolio-intro {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 60px 30px 30px;
+}
+
+.portfolio-intro h1 {
+  margin: 0;
+  font-size: clamp(36px, 6vw, 64px);
+  letter-spacing: -1px;
+}
+
+.intro-accent {
+  width: 60px;
+  height: 4px;
+  margin: 16px 0 24px;
+  background: #6BAD64;
+}
+
+.portfolio-intro p {
+  max-width: 800px;
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.8;
+  color: #333333;
+}
+
+
+/* ===========================================
+   03. Project Cards
+   =========================================== */
+
+.portfolio-projects {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 20px 30px 60px;
+}
+
+.project-card {
+  padding: 30px;
+  background: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.project-label {
+  margin-bottom: 12px;
+  font-size: 12px;
+  letter-spacing: 1px;
+  color: #3B5D7E;
+}
+
+.project-card h2 {
+  margin: 0;
+  font-size: clamp(28px, 4vw, 44px);
+  letter-spacing: -0.5px;
+}
+
+.project-meta {
+  margin: 8px 0 24px;
+  font-size: 14px;
+  color: #666666;
+}
+
+
+/* ===========================================
+   04. Project Descriptions
+   =========================================== */
+
+.project-description {
+  margin: 24px 0;
+}
+
+.project-description h3 {
+  margin: 0 0 10px;
+  font-size: 22px;
+}
+
+.project-description p {
+  margin: 0 0 24px;
+  font-size: 16px;
+  line-height: 1.8;
+  color: #333333;
+}
+
+.project-description p:last-child {
+  margin-bottom: 0;
+}
+
+
+/* ===========================================
+   05. Media Layouts
+   =========================================== */
+
+.media-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.media-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr);
+  gap: 30px;
+  align-items: start;
+}
+
+.media-split .project-description {
+  margin: 0;
+}
+
+
+/* ===========================================
+   06. Temporary Media Placeholders
+   =========================================== */
+
+.media-placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  padding: 15px;
+  background: #ece9d8;
+  border: 1px dashed #7f9db9;
+  border-radius: 6px;
+  font-size: 14px;
+  text-align: center;
+  color: #3B5D7E;
+}
+
+.landscape {
+  aspect-ratio: 16 / 9;
+}
+
+.portrait {
+  aspect-ratio: 9 / 16;
+}
+
+
+/* ===========================================
+   07. Project Tags
+   =========================================== */
+
+.project-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 24px;
+}
+
+.project-tags span {
+  padding: 6px 12px;
+  background: #ece9d8;
+  border-radius: 4px;
+  font-size: 13px;
+  color: #3B5D7E;
+}
+
+
+/* ===========================================
+   08. Responsive Layout
+   =========================================== */
+
+@media (max-width: 700px) {
+
+  .portfolio-intro {
+    padding: 35px 20px 20px;
+  }
+
+  .portfolio-projects {
+    gap: 24px;
+    padding: 15px 15px 40px;
+  }
+
+  .project-card {
+    padding: 20px;
+  }
+
+  .media-grid,
+  .media-split {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .media-split .portrait {
+    max-width: 360px;
+    margin: 0 auto;
+  }
+
+}
