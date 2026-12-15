@@ -139,6 +139,7 @@ html, body {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 16px;
+  align-items: start;
 }
 
 .media-split {
@@ -193,6 +194,13 @@ html, body {
   aspect-ratio: 9 / 16;
 }
 
+.photo-portrait {
+  aspect-ratio: 4 / 5;
+}
+
+.photo-landscape {
+  aspect-ratio: 3 / 2;
+}
 
 /* ===========================================
    07. Project Tags
