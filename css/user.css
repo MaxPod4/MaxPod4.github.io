@@ -98,10 +98,7 @@ body {
 
 .about-intro p:last-child {
   margin-bottom: 0;
-  padding-bottom: 30px;
-  border-bottom: 1px solid #3B5D7E;
 }
-
 
 /* ===========================================
    04. Responsive Layout
