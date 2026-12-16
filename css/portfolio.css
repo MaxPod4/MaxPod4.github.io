@@ -132,6 +132,9 @@ html, body {
   margin-bottom: 0;
 }
 
+.project-description h3 {
+  clear: both;
+}
 
 /* ===========================================
    05. Media Layouts
@@ -183,9 +186,10 @@ html, body {
 }
 
 .project-figure {
-  width: 100%;
-  max-width: 280px;
-  margin: 24px 0 0;
+  float: right;
+  width: 38%;
+  max-width: 180px;
+  margin: 0 0 16px 20px;
 }
 
 .project-figure figcaption {
@@ -291,5 +295,12 @@ html, body {
   .media-grid-three {
     grid-template-columns: 1fr;
   }
+   
+  .project-figure {
+  float: none;
+  width: 100%;
+  max-width: 180px;
+  margin: 16px auto 24px;
+} 
    
 }
