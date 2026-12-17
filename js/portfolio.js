@@ -10,24 +10,31 @@ document.addEventListener('DOMContentLoaded', () => {
 
   const lightboxImg = lightbox.querySelector('img');
 
+  if (!lightboxImg) return;
+
+  let activeImage = null;
+  let previousOverflow = '';
+
   /* Open Lightbox */
 
-  document.querySelectorAll('.project-photo, .project-logo').forEach(img => {
+  const openLightbox = (img) => {
 
-    img.addEventListener('click', () => {
+    if (!img.complete || img.naturalWidth === 0) return;
+    if (!lightbox.hidden) return;
 
-      if (!img.complete || img.naturalWidth === 0) return;
+    activeImage = img;
 
-      lightboxImg.src = img.currentSrc || img.src;
-      lightboxImg.alt = img.alt;
+    lightboxImg.src = img.currentSrc || img.src;
+    lightboxImg.alt = img.alt;
 
-      lightbox.removeAttribute('hidden');
+    previousOverflow = document.body.style.overflow;
 
-      document.body.style.overflow = 'hidden';
+    lightbox.removeAttribute('hidden');
+    document.body.style.overflow = 'hidden';
 
-    });
+    lightbox.focus();
 
-  });
+  };
 
   /* Close Lightbox */
 
@@ -36,13 +43,40 @@ document.addEventListener('DOMContentLoaded', () => {
     if (lightbox.hidden) return;
 
     lightbox.setAttribute('hidden', '');
-
-    document.body.style.overflow = '';
+    document.body.style.overflow = previousOverflow;
 
     lightboxImg.removeAttribute('src');
     lightboxImg.alt = '';
 
+    if (activeImage) {
+      activeImage.focus({ preventScroll: true });
+      activeImage = null;
+    }
+
   };
+
+  /* Image Interaction */
+
+  document.querySelectorAll('.project-photo, .project-logo').forEach(img => {
+
+    img.setAttribute('tabindex', '0');
+    img.setAttribute('role', 'button');
+    img.setAttribute('aria-label', `Enlarge ${img.alt}`);
+
+    img.addEventListener('click', () => {
+      openLightbox(img);
+    });
+
+    img.addEventListener('keydown', (event) => {
+
+      if (event.key === 'Enter' || event.key === ' ') {
+        event.preventDefault();
+        openLightbox(img);
+      }
+
+    });
+
+  });
 
   /* Close by Clicking Background */
 
@@ -54,12 +88,17 @@ document.addEventListener('DOMContentLoaded', () => {
 
   });
 
-  /* Close with Escape Key */
+  /* Lightbox Keyboard Controls */
 
-  document.addEventListener('keydown', (event) => {
+  lightbox.addEventListener('keydown', (event) => {
 
     if (event.key === 'Escape') {
+      event.preventDefault();
       closeLightbox();
+    }
+
+    if (event.key === 'Tab') {
+      event.preventDefault();
     }
 
   });
