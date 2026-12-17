@@ -51,11 +51,26 @@ fileArea.addEventListener('click', (event) => {
    04. Open Video File
    =========================================== */
 
+function openVideoFile(file) {
+  const fileName = file.querySelector('.file-name').textContent;
+  const { provider, videoId, orientation } = file.dataset;
+
+  // Ignore placeholder files without an assigned video
+  if (!provider || !videoId) return;
+
+  // Send video information to the PodOS desktop
+  window.parent.postMessage({
+    type: 'openPodPlayer',
+    fileName,
+    provider,
+    videoId,
+    orientation
+  }, window.location.origin);
+}
+
 videoFiles.forEach(file => {
   file.addEventListener('dblclick', () => {
-    const fileName = file.querySelector('.file-name').textContent;
-
-    alert(`Opening ${fileName} in PodPlayer`);
+    openVideoFile(file);
   });
 });
 
