@@ -118,6 +118,7 @@ html, body {
 .project-description h3 {
   margin: 0 0 10px;
   font-size: 22px;
+  clear: both;
 }
 
 .project-description p {
@@ -129,10 +130,6 @@ html, body {
 
 .project-description p:last-child {
   margin-bottom: 0;
-}
-
-.project-description h3 {
-  clear: both;
 }
 
 /* ===========================================
@@ -184,6 +181,14 @@ html, body {
   border: 0;
 }
 
+.landscape {
+  aspect-ratio: 16 / 9;
+}
+
+.portrait {
+  aspect-ratio: 9 / 16;
+}
+
 .project-figure {
   float: right;
   width: 38%;
@@ -199,7 +204,8 @@ html, body {
   margin-top: 8px;
 }
 
-.project-photo {
+.project-photo,
+.project-logo {
   display: block;
   width: 100%;
   height: auto;
@@ -208,59 +214,12 @@ html, body {
 }
 
 .project-logo {
-  display: block;
-  width: 100%;
-  height: auto;
   background: #ece9d8;
   padding: 12px;
-  border-radius: 6px;
-  cursor: zoom-in;
 }
 
 /* ===========================================
-   06. Temporary Media Placeholders
-   =========================================== */
-
-.media-placeholder {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 100%;
-  padding: 15px;
-  background: #ece9d8;
-  border: 1px dashed #7f9db9;
-  border-radius: 6px;
-  font-size: 14px;
-  text-align: center;
-  color: #3B5D7E;
-}
-
-.landscape {
-  aspect-ratio: 16 / 9;
-}
-
-.portrait {
-  aspect-ratio: 9 / 16;
-}
-
-.photo-portrait {
-  aspect-ratio: 4 / 5;
-}
-
-.photo-landscape {
-  aspect-ratio: 3 / 2;
-}
-
-.photo-portrait-tall {
-  aspect-ratio: 2 / 3;
-} 
-
-.square {
-  aspect-ratio: 1 / 1;
-} 
-
-/* ===========================================
-   07. Project Tags
+   06. Project Tags
    =========================================== */
 
 .project-tags {
@@ -279,7 +238,7 @@ html, body {
 }
 
 /* ===========================================
-   08. Image Lightbox
+   07. Image Lightbox
    =========================================== */
 
 .lightbox {
@@ -312,7 +271,7 @@ html, body {
 }
 
 /* ===========================================
-   09. Responsive Layout
+   08. Responsive Layout
    =========================================== */
 
 @media (max-width: 700px) {
@@ -331,6 +290,7 @@ html, body {
   }
 
   .media-grid,
+  .media-grid-three,
   .media-split {
     grid-template-columns: 1fr;
     gap: 20px;
@@ -340,16 +300,12 @@ html, body {
     max-width: 360px;
     margin: 0 auto;
   }
-   
-  .media-grid-three {
-    grid-template-columns: 1fr;
-  }
-   
+
   .project-figure {
-  float: none;
-  width: 100%;
-  max-width: 180px;
-  margin: 16px auto 24px;
-     
-}  
+    float: none;
+    width: 100%;
+    max-width: 180px;
+    margin: 16px auto 24px;
+  }
+
 }
