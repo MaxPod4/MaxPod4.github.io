@@ -278,5 +278,10 @@ html, body {
     margin: 10px auto;
     padding: 20px;
   }
-
+   
+   .video-embeds {
+     grid-template-columns: 1fr;
+     max-width: 360px;
+   }
+   
 }
