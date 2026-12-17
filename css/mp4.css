@@ -7,12 +7,6 @@ body {
   font-weight: 400;
 }
 
-.sidebar-heading,
-.explorer-sidebar h2 {
-  font-family: var(--font-heading);
-  font-weight: 500;
-}
-
 .file-name,
 .address-path,
 .status-bar {
@@ -91,7 +85,7 @@ body {
 
 
 /* ===========================================
-   04. Places Sidebar
+   04. Explorer Sidebar
    =========================================== */
 
 .explorer-sidebar {
@@ -103,19 +97,12 @@ body {
   overflow-y: auto;
 }
 
-.explorer-sidebar h2 {
-  margin: 0 8px 16px;
-  font-size: 18px;
-  color: #3B5D7E;
-}
-
 .sidebar-item {
   display: flex;
   align-items: center;
   gap: 10px;
   padding: 10px 8px;
   margin-bottom: 4px;
-  border-radius: 4px;
   font-size: 14px;
   user-select: none;
 }
@@ -127,9 +114,14 @@ body {
   text-align: center;
 }
 
-.sidebar-item.current {
-  background: #496F96;
-  color: #ffffff;
+.sidebar-home {
+  font-weight: 600;
+}
+
+.sidebar-divider {
+  height: 3px;
+  margin: 8px 8px 16px;
+  background: #6BAD64;
 }
 
 
