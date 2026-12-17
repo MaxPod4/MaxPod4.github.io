@@ -1,27 +1,127 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>mp4 | PodOS</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MP4 | MaximPod</title>
 
-  <style>
-    body {
-      margin: 0;
-      padding: 32px;
-      background: #f5f5f5;
-      color: #222;
-      font-family: Arial, sans-serif;
-    }
-
-    h1 {
-      margin-top: 0;
-    }
-  </style>
+  <!-- PodOS Typography System -->
+  <link rel="stylesheet" href="css/fonts.css" />
+  <link rel="stylesheet" href="css/mp4.css" />
 </head>
 
 <body>
-  <h1>MP4</h1>
-  <p>Video projects, motion graphics, and creative work coming soon.</p>
+
+  <!-- ===========================================
+       01. Address Bar
+       =========================================== -->
+
+  <div class="address-bar">
+    <span class="address-label">Address</span>
+    <div class="address-path">PodOS:\Max\Videos</div>
+  </div>
+
+
+  <!-- ===========================================
+       02. File Explorer
+       =========================================== -->
+
+  <main class="file-explorer">
+
+    <!-- ===========================================
+         03. Places Sidebar
+         =========================================== -->
+
+    <aside class="explorer-sidebar">
+
+      <h2>Places</h2>
+
+      <div class="sidebar-item">
+        <span class="sidebar-icon">🖥️</span>
+        <span>Desktop</span>
+      </div>
+
+      <div class="sidebar-item">
+        <span class="sidebar-icon">📥</span>
+        <span>Downloads</span>
+      </div>
+
+      <div class="sidebar-item">
+        <span class="sidebar-icon">📁</span>
+        <span>Documents</span>
+      </div>
+
+      <div class="sidebar-item">
+        <span class="sidebar-icon">🖼️</span>
+        <span>Pictures</span>
+      </div>
+
+      <div class="sidebar-item current">
+        <span class="sidebar-icon">🎬</span>
+        <span>Videos</span>
+      </div>
+
+    </aside>
+
+
+    <!-- ===========================================
+         04. Video Files
+         =========================================== -->
+
+    <div class="file-area">
+
+      <div class="file-grid">
+
+        <!-- Video 01 -->
+
+        <button type="button" class="video-file">
+          <span class="file-icon">
+            <span class="play-symbol"></span>
+          </span>
+          <span class="file-name">Video_01.mp4</span>
+        </button>
+
+        <!-- Video 02 -->
+
+        <button type="button" class="video-file">
+          <span class="file-icon">
+            <span class="play-symbol"></span>
+          </span>
+          <span class="file-name">Video_02.mp4</span>
+        </button>
+
+        <!-- Video 03 -->
+
+        <button type="button" class="video-file">
+          <span class="file-icon">
+            <span class="play-symbol"></span>
+          </span>
+          <span class="file-name">Video_03.mp4</span>
+        </button>
+
+        <!-- Video 04 -->
+
+        <button type="button" class="video-file">
+          <span class="file-icon">
+            <span class="play-symbol"></span>
+          </span>
+          <span class="file-name">Video_04.mp4</span>
+        </button>
+
+      </div>
+
+    </div>
+
+  </main>
+
+
+  <!-- ===========================================
+       05. Status Bar
+       =========================================== -->
+
+  <footer class="status-bar">
+    <span id="file-status">4 objects</span>
+  </footer>
+
 </body>
 </html>
