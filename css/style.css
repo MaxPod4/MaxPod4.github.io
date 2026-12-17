@@ -582,14 +582,11 @@ html, body {
 
 @media (max-width: 768px) {
 
-  .podplayer-window {
-    width: 90vw;
-    height: 60vw;
-  }
-
+  .podplayer-window,
   .podplayer-window.portrait {
-    width: 90vw;
-    height: 75vh;
+    width: calc(100vw - 16px);
+    height: calc(100dvh - 44px);
+    max-height: calc(100dvh - 44px);
   }
 
 }
