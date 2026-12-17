@@ -1,42 +1,55 @@
-// 🪩 Lightbox for JPG gallery
+/* ===========================================
+   01. Image Lightbox
+   =========================================== */
+
 document.addEventListener('DOMContentLoaded', () => {
   const lightbox = document.getElementById('lightbox');
-  if (!lightbox) return; // safety
+  if (!lightbox) return;
 
   const lightboxImg = lightbox.querySelector('img');
 
-  // hide on load
-  lightbox.setAttribute('hidden', '');
 
-  // add click handlers to all gallery images
+  /* Open Lightbox */
+
   document.querySelectorAll('.gallery img').forEach(img => {
     img.addEventListener('click', () => {
-      // skip if image is broken / not loaded
       if (!img.complete || img.naturalWidth === 0) return;
 
-      lightboxImg.src = img.src;
+      lightboxImg.src = img.currentSrc || img.src;
+      lightboxImg.alt = img.alt;
+
       lightbox.removeAttribute('hidden');
-      document.body.style.overflow = 'hidden'; // prevent background scroll
+      document.body.style.overflow = 'hidden';
     });
   });
 
-  // helper to close lightbox
+
+  /* Close Lightbox */
+
   const closeLightbox = () => {
+    if (lightbox.hidden) return;
+
     lightbox.setAttribute('hidden', '');
     document.body.style.overflow = '';
-    lightboxImg.src = '';
+
+    lightboxImg.removeAttribute('src');
+    lightboxImg.alt = '';
   };
 
-  // close when clicking outside the image
-  lightbox.addEventListener('click', (e) => {
-    if (e.target === lightbox) {
+
+  /* Close by Clicking Background */
+
+  lightbox.addEventListener('click', (event) => {
+    if (event.target === lightbox) {
       closeLightbox();
     }
   });
 
-  // close on Escape key
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') {
+
+  /* Close with Escape Key */
+
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape') {
       closeLightbox();
     }
   });
