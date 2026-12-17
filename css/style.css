@@ -499,6 +499,102 @@ html, body {
 }
 
 /* =============================
+   PodPlayer Window
+   ============================= */
+
+.podplayer-window {
+  width: 720px;
+  height: 450px;
+  max-width: calc(100vw - 16px);
+  max-height: calc(100vh - 44px);
+}
+
+/* Portrait Window Dimensions */
+
+.podplayer-window.portrait {
+  width: 360px;
+  height: 640px;
+}
+
+/* Player Title Bar */
+
+.podplayer-window .title-bar-text {
+  min-width: 0;
+}
+
+.podplayer-window .title-bar-text img {
+  flex-shrink: 0;
+}
+
+#podplayerTitle {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.podplayer-window .title-bar-controls {
+  flex-shrink: 0;
+}
+
+/* Player Content Area */
+
+.podplayer-body {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: calc(100% - 32px);
+  box-sizing: border-box;
+  padding: 0;
+  gap: 0;
+  border: none;
+  overflow: hidden;
+  background: #000000;
+  container-type: size;
+}
+
+/* Landscape Video */
+
+.podplayer-video {
+  position: relative;
+  width: min(100cqw, calc(100cqh * 16 / 9));
+  aspect-ratio: 16 / 9;
+  flex-shrink: 0;
+  background: #000000;
+}
+
+/* Portrait Video */
+
+.podplayer-window.portrait .podplayer-video {
+  width: min(100cqw, calc(100cqh * 9 / 16));
+  aspect-ratio: 9 / 16;
+}
+
+/* Embedded Video Player */
+
+.podplayer-video iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: none;
+}
+
+/* Mobile Adjustments */
+
+@media (max-width: 768px) {
+
+  .podplayer-window {
+    width: 90vw;
+    height: 60vw;
+  }
+
+  .podplayer-window.portrait {
+    width: 90vw;
+    height: 75vh;
+  }
+
+}
+
+/* =============================
    Recycle Bin Window
    ============================= */
 
