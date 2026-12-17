@@ -450,10 +450,16 @@ html, body {
 .jpg-window,
 .portfolio-window,
 .user-window,
-.hire-window,
-.mp4-window {
+.hire-window {
   width: 75vw;
   height: 80vh;
+  max-width: calc(100vw - 16px);
+  max-height: calc(100vh - 44px);
+}
+
+.mp4-window {
+  width: 800px;
+  height: 500px;
   max-width: calc(100vw - 16px);
   max-height: calc(100vh - 44px);
 }
