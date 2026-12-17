@@ -1,53 +1,74 @@
-// 🧭 XP Tab Switching
+/* ===========================================
+   01. Tab Navigation
+   =========================================== */
+
 const tabs = document.querySelectorAll('.xp-tabs .tab');
 const sections = document.querySelectorAll('.tab-section');
 
 tabs.forEach(tab => {
   tab.addEventListener('click', () => {
-    // reset all tabs + sections
+    const targetSection = document.getElementById(tab.dataset.tab);
+
+    if (!targetSection) return;
+
     tabs.forEach(t => t.classList.remove('active'));
     sections.forEach(s => s.classList.remove('active'));
 
-    // activate clicked tab + section
     tab.classList.add('active');
-    document.getElementById(tab.dataset.tab).classList.add('active');
+    targetSection.classList.add('active');
   });
 });
 
-// 🪩 Lightbox Logic
+
+/* ===========================================
+   02. Image Lightbox
+   =========================================== */
+
 const lightbox = document.getElementById('lightbox');
 const lightboxImg = lightbox.querySelector('img');
 
-// safety: hide on load
-lightbox.setAttribute('hidden', '');
 
-// add click handlers for valid images only
+/* Open Lightbox */
+
 document.querySelectorAll('.gallery img').forEach(img => {
   img.addEventListener('click', () => {
-    // skip if image missing or broken
     if (!img.complete || img.naturalWidth === 0) return;
 
-    // set image + show overlay
-    lightboxImg.src = img.src;
+    lightboxImg.src = img.currentSrc || img.src;
+    lightboxImg.alt = img.alt;
+
     lightbox.removeAttribute('hidden');
-    document.body.style.overflow = 'hidden'; // prevent background scroll
+    document.body.style.overflow = 'hidden';
   });
 });
 
-// close when clicking outside the image
-lightbox.addEventListener('click', (e) => {
-  if (e.target === lightbox) {
-    lightbox.setAttribute('hidden', '');
-    document.body.style.overflow = '';
-    lightboxImg.src = ''; // reset img
+
+/* Close Lightbox */
+
+const closeLightbox = () => {
+  if (lightbox.hidden) return;
+
+  lightbox.setAttribute('hidden', '');
+  document.body.style.overflow = '';
+
+  lightboxImg.removeAttribute('src');
+  lightboxImg.alt = '';
+};
+
+
+/* Close by Clicking Background */
+
+lightbox.addEventListener('click', (event) => {
+  if (event.target === lightbox) {
+    closeLightbox();
   }
 });
 
-// close on Escape
-document.addEventListener('keydown', (e) => {
-  if (e.key === 'Escape') {
-    lightbox.setAttribute('hidden', '');
-    document.body.style.overflow = '';
-    lightboxImg.src = '';
+
+/* Close with Escape Key */
+
+document.addEventListener('keydown', (event) => {
+  if (event.key === 'Escape') {
+    closeLightbox();
   }
 });
