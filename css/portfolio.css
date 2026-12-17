@@ -270,6 +270,16 @@ html, body {
   cursor: default;
 }
 
+.project-photo:focus-visible,
+.project-logo:focus-visible {
+  outline: 3px solid #6BAD64;
+  outline-offset: 4px;
+}
+
+.lightbox:focus {
+  outline: none;
+}
+
 /* ===========================================
    08. Responsive Layout
    =========================================== */
