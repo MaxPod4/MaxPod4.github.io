@@ -436,7 +436,12 @@
        03. Image Lightbox
        =========================================== -->
 
-  <div id="lightbox" class="lightbox" hidden>
+  <div id="lightbox" class="lightbox"
+     role="dialog"
+     aria-modal="true"
+     aria-label="Enlarged image"
+     tabindex="-1"
+     hidden>
     <img alt="" />
   </div>
 
