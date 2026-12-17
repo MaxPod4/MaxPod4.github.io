@@ -1,0 +1,254 @@
+/* ===========================================
+   00. Typography
+   =========================================== */
+
+body {
+  font-family: var(--font-body);
+  font-weight: 400;
+}
+
+.sidebar-heading,
+.explorer-sidebar h2 {
+  font-family: var(--font-heading);
+  font-weight: 500;
+}
+
+.file-name,
+.address-path,
+.status-bar {
+  font-family: var(--font-system);
+  font-weight: 400;
+}
+
+
+/* ===========================================
+   01. Page Styling
+   =========================================== */
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  background: #ffffff;
+  color: #222222;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+
+/* ===========================================
+   02. Address Bar
+   =========================================== */
+
+.address-bar {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  gap: 12px;
+  padding: 10px 12px;
+  background: #ece9d8;
+  border-bottom: 1px solid #7f9db9;
+}
+
+.address-label {
+  font-size: 13px;
+  color: #555555;
+}
+
+.address-path {
+  flex: 1;
+  min-width: 0;
+  padding: 7px 10px;
+  background: #ffffff;
+  border: 1px solid #7f9db9;
+  border-radius: 3px;
+  font-size: 12px;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+
+/* ===========================================
+   03. File Explorer Layout
+   =========================================== */
+
+.file-explorer {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+}
+
+
+/* ===========================================
+   04. Places Sidebar
+   =========================================== */
+
+.explorer-sidebar {
+  flex-shrink: 0;
+  width: 160px;
+  padding: 20px 10px;
+  background: #ece9d8;
+  border-right: 1px solid #7f9db9;
+  overflow-y: auto;
+}
+
+.explorer-sidebar h2 {
+  margin: 0 8px 16px;
+  font-size: 18px;
+  color: #3B5D7E;
+}
+
+.sidebar-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 8px;
+  margin-bottom: 4px;
+  border-radius: 4px;
+  font-size: 14px;
+  user-select: none;
+}
+
+.sidebar-icon {
+  width: 24px;
+  flex-shrink: 0;
+  font-size: 20px;
+  text-align: center;
+}
+
+.sidebar-item.current {
+  background: #496F96;
+  color: #ffffff;
+}
+
+
+/* ===========================================
+   05. File Grid
+   =========================================== */
+
+.file-area {
+  flex: 1;
+  min-width: 0;
+  padding: 24px;
+  background: #ffffff;
+  overflow-y: auto;
+}
+
+.file-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+  gap: 20px;
+  align-items: start;
+}
+
+.video-file {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  padding: 12px 6px;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  color: #222222;
+  cursor: pointer;
+  user-select: none;
+}
+
+.video-file:hover {
+  background: #eaf0f6;
+  border-color: #d0dce8;
+}
+
+.video-file.selected {
+  background: #d5e4f2;
+  border-color: #496F96;
+}
+
+.file-name {
+  max-width: 100%;
+  font-size: 12px;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+
+/* ===========================================
+   06. Placeholder Video Icons
+   =========================================== */
+
+.file-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 96px;
+  height: 96px;
+  background: #496F96;
+  border: 2px solid #3B5D7E;
+  border-radius: 8px;
+}
+
+.play-symbol {
+  width: 0;
+  height: 0;
+  margin-left: 5px;
+  border-top: 16px solid transparent;
+  border-bottom: 16px solid transparent;
+  border-left: 24px solid #ffffff;
+}
+
+
+/* ===========================================
+   07. Status Bar
+   =========================================== */
+
+.status-bar {
+  flex-shrink: 0;
+  padding: 8px 12px;
+  background: #ece9d8;
+  border-top: 1px solid #7f9db9;
+  font-size: 11px;
+  color: #555555;
+}
+
+
+/* ===========================================
+   08. Responsive Layout
+   =========================================== */
+
+@media (max-width: 600px) {
+
+  .explorer-sidebar {
+    display: none;
+  }
+
+  .file-area {
+    padding: 16px;
+  }
+
+  .file-grid {
+    grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+    gap: 12px;
+  }
+
+  .file-icon {
+    width: 80px;
+    height: 80px;
+  }
+
+  .file-name {
+    font-size: 11px;
+  }
+}
