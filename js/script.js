@@ -706,13 +706,9 @@ function openPodPlayer({ fileName, provider, videoId, orientation }) {
   delete win.dataset.restoreWidth;
   delete win.dataset.restoreHeight;
 
- /* Set Video Orientation */
-
-console.log('Video orientation:', orientation);
+/* Set Video Orientation */
 
 win.classList.toggle('portrait', orientation === 'portrait');
-
-console.log('PodPlayer classes:', win.className);
 
   /* Update Title and Video */
 
