@@ -679,7 +679,6 @@ function openPodPlayer({ fileName, provider, videoId, orientation }) {
   const win = document.getElementById('podplayerWindow');
   const frame = document.getElementById('podplayerFrame');
   const title = document.getElementById('podplayerTitle');
-  const mp4Window = document.getElementById('mp4Window');
 
   if (!win || !frame || !title) return;
 
@@ -721,32 +720,26 @@ function openPodPlayer({ fileName, provider, videoId, orientation }) {
 
   openWindow('podplayerWindow');
 
-  /* Position Above MP4 Window */
+ /* Position PodPlayer */
 
-  if (mp4Window && !mp4Window.hidden) {
-    const explorerRect = mp4Window.getBoundingClientRect();
-    const playerRect = win.getBoundingClientRect();
-    const bounds = getDesktopBounds();
+const playerRect = win.getBoundingClientRect();
+const bounds = getDesktopBounds();
 
-    const left = Math.max(
-      bounds.left,
-      Math.min(
-        explorerRect.left + 40,
-        bounds.right - playerRect.width
-      )
-    );
+const availableWidth = bounds.right - bounds.left;
+const availableHeight = bounds.bottom - bounds.top;
 
-    const top = Math.max(
-      bounds.top,
-      Math.min(
-        explorerRect.top + 40,
-        bounds.bottom - playerRect.height
-      )
-    );
+const isMobile = window.innerWidth <= 768;
 
-    win.style.left = `${left}px`;
-    win.style.top = `${top}px`;
-  }
+const left = bounds.left +
+  Math.max(0, availableWidth - playerRect.width) *
+  (isMobile ? 0.5 : 0.85);
+
+const top = bounds.top +
+  Math.max(0, availableHeight - playerRect.height) *
+  (isMobile ? 0.5 : 0.35);
+
+win.style.left = `${left}px`;
+win.style.top = `${top}px`;
 }
 
 /* ===========================================
