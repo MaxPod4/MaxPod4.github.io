@@ -61,8 +61,9 @@ function createTaskbarButton(win) {
 
   if (!container || getTaskbarButton(win)) return;
 
-  const title = win.querySelector('.title-bar-text span')?.textContent
-    || win.id;
+  const title = win.id === 'podplayerWindow'
+  ? 'PodPlayer'
+  : win.querySelector('.title-bar-text span')?.textContent || win.id;
 
   const icon = win.querySelector('.title-bar-text img')?.getAttribute('src');
 
@@ -221,10 +222,25 @@ function closeWindow(win) {
     win = document.getElementById(win);
   }
 
-  if (!win) return;
+ if (!win) return;
 
-  // Reset window states
-  win.classList.remove('minimized', 'maximized');
+// Stop PodPlayer playback when closed
+if (win.id === 'podplayerWindow') {
+  const frame = document.getElementById('podplayerFrame');
+  const title = document.getElementById('podplayerTitle');
+
+  if (frame) {
+    frame.removeAttribute('src');
+    frame.title = 'PodPlayer Video';
+  }
+
+  if (title) title.textContent = 'PodPlayer';
+
+  win.classList.remove('portrait');
+}
+
+// Reset window states
+win.classList.remove('minimized', 'maximized');
 
   // Clear custom dimensions and positioning
   win.style.width = '';
@@ -654,3 +670,108 @@ if (startMenu) {
 
   });
 }
+
+/* ===========================================
+   PodPlayer - Video Playback
+   =========================================== */
+
+function openPodPlayer({ fileName, provider, videoId, orientation }) {
+  const win = document.getElementById('podplayerWindow');
+  const frame = document.getElementById('podplayerFrame');
+  const title = document.getElementById('podplayerTitle');
+  const mp4Window = document.getElementById('mp4Window');
+
+  if (!win || !frame || !title) return;
+
+  /* Build Video Embed URL */
+
+  let videoUrl;
+
+  if (provider === 'youtube' && /^[\w-]{11}$/.test(videoId)) {
+    videoUrl = `https://www.youtube.com/embed/${videoId}?autoplay=1`;
+  } else if (provider === 'vimeo' && /^\d+$/.test(videoId)) {
+    videoUrl = `https://player.vimeo.com/video/${videoId}?autoplay=1`;
+  } else {
+    return;
+  }
+
+  /* Reset Player Window */
+
+  win.classList.remove('minimized', 'maximized', 'portrait');
+
+  win.style.width = '';
+  win.style.height = '';
+
+  delete win.dataset.restoreLeft;
+  delete win.dataset.restoreTop;
+  delete win.dataset.restoreWidth;
+  delete win.dataset.restoreHeight;
+
+  /* Set Video Orientation */
+
+  win.classList.toggle('portrait', orientation === 'portrait');
+
+  /* Update Title and Video */
+
+  title.textContent = `${fileName} - PodPlayer`;
+  frame.title = fileName;
+  frame.src = videoUrl;
+
+  /* Open Player Window */
+
+  openWindow('podplayerWindow');
+
+  /* Position Above MP4 Window */
+
+  if (mp4Window && !mp4Window.hidden) {
+    const explorerRect = mp4Window.getBoundingClientRect();
+    const playerRect = win.getBoundingClientRect();
+    const bounds = getDesktopBounds();
+
+    const left = Math.max(
+      bounds.left,
+      Math.min(
+        explorerRect.left + 40,
+        bounds.right - playerRect.width
+      )
+    );
+
+    const top = Math.max(
+      bounds.top,
+      Math.min(
+        explorerRect.top + 40,
+        bounds.bottom - playerRect.height
+      )
+    );
+
+    win.style.left = `${left}px`;
+    win.style.top = `${top}px`;
+  }
+}
+
+/* ===========================================
+   PodPlayer - File Explorer Communication
+   =========================================== */
+
+window.addEventListener('message', (event) => {
+  const mp4Frame = document.getElementById('mp4Frame');
+
+  if (!mp4Frame) return;
+
+  if (event.origin !== window.location.origin) return;
+  if (event.source !== mp4Frame.contentWindow) return;
+
+  if (event.data?.type !== 'openPodPlayer') return;
+
+  const { fileName, provider, videoId, orientation } = event.data;
+
+  if (typeof fileName !== 'string') return;
+  if (typeof videoId !== 'string') return;
+
+  openPodPlayer({
+    fileName,
+    provider,
+    videoId,
+    orientation
+  });
+});
