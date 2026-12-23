@@ -69,18 +69,6 @@ body {
   font-weight: 500;
 }
 
-/* Recycle Bin */
-.recycle-sidebar-title {
-  font-family: var(--font-body);
-  font-weight: 600;
-}
-
-.recycle-sidebar p,
-.recycle-files .file span {
-  font-family: var(--font-body);
-  font-weight: 400;
-}
-
 /* MaxyMail */
 .mail-input {
   font-family: var(--font-body);
