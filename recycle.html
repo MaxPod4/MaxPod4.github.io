@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Recycle Bin | MaximPod</title>
+
+  <!-- PodOS Typography System -->
+  <link rel="stylesheet" href="css/fonts.css" />
+  <link rel="stylesheet" href="css/recycle.css" />
+</head>
+
+<body>
+
+  <!-- ===========================================
+       01. Address Bar
+       =========================================== -->
+
+  <div class="address-bar">
+    <span class="address-label">Address</span>
+    <div class="address-path">PodOS:\Max\Recycle Bin</div>
+  </div>
+
+
+  <!-- ===========================================
+       02. File Explorer
+       =========================================== -->
+
+  <main class="file-explorer">
+
+    <!-- ===========================================
+         03. Explorer Sidebar
+         =========================================== -->
+
+    <aside class="explorer-sidebar">
+
+      <div class="sidebar-item sidebar-home">
+        <span class="sidebar-icon">🏠</span>
+        <span>Home</span>
+      </div>
+
+      <div class="sidebar-divider"></div>
+
+      <div class="sidebar-item">
+        <span class="sidebar-icon">🖥️</span>
+        <span>Desktop</span>
+      </div>
+
+      <div class="sidebar-item">
+        <span class="sidebar-icon">📥</span>
+        <span>Downloads</span>
+      </div>
+
+      <div class="sidebar-item">
+        <span class="sidebar-icon">📁</span>
+        <span>Documents</span>
+      </div>
+
+      <div class="sidebar-item">
+        <span class="sidebar-icon">🖼️</span>
+        <span>Pictures</span>
+      </div>
+
+      <div class="sidebar-item">
+        <span class="sidebar-icon">🎬</span>
+        <span>Videos</span>
+      </div>
+
+    </aside>
+
+
+    <!-- ===========================================
+         04. Deleted Files
+         =========================================== -->
+
+    <div class="file-area">
+
+      <div class="file-list-header">
+        <span>Name</span>
+        <span>Type</span>
+      </div>
+
+      <div class="file-list">
+
+        <!-- File 01 -->
+
+        <button type="button" class="deleted-file">
+          <span class="file-name">
+            <img src="images/text-file-icon.png" alt="">
+            <span>Too Late to Start</span>
+          </span>
+          <span class="file-type">Text Document</span>
+        </button>
+
+        <!-- File 02 -->
+
+        <button type="button" class="deleted-file">
+          <span class="file-name">
+            <img src="images/text-file-icon.png" alt="">
+            <span>Imposter Syndrome</span>
+          </span>
+          <span class="file-type">Text Document</span>
+        </button>
+
+        <!-- File 03 -->
+
+        <button type="button" class="deleted-file">
+          <span class="file-name">
+            <img src="images/text-file-icon.png" alt="">
+            <span>Burnout</span>
+          </span>
+          <span class="file-type">Text Document</span>
+        </button>
+
+        <!-- File 04 -->
+
+        <button type="button" class="deleted-file">
+          <span class="file-name">
+            <img src="images/text-file-icon.png" alt="">
+            <span>Time</span>
+          </span>
+          <span class="file-type">Text Document</span>
+        </button>
+
+      </div>
+
+    </div>
+
+  </main>
+
+
+  <!-- ===========================================
+       05. Status Bar
+       =========================================== -->
+
+  <footer class="status-bar">
+    <span id="file-status">4 objects</span>
+  </footer>
+
+
+  <!-- ===========================================
+       06. Scripts
+       =========================================== -->
+
+  <script src="js/recycle.js"></script>
+
+</body>
+</html>
