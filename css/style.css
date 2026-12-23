@@ -595,99 +595,46 @@ html, body {
    Recycle Bin Window
    ============================= */
 
-/* Smaller rectangle window */
+/* Window Dimensions */
+
 .recycle-window {
-  width: 630px;
+  width: 700px;
   height: 420px;
   max-width: calc(100vw - 16px);
   max-height: calc(100vh - 44px);
 }
 
-/* Main window layout */
+/* Window Content Area */
+
 .recycle-body {
-  display: flex;
-  flex-direction: row;
-  align-items: stretch;
-  gap: 0;
   height: calc(100% - 32px);
   padding: 0;
+  gap: 0;
+  border: none;
   overflow: hidden;
-  background: #ece9d8;
   box-sizing: border-box;
 }
 
-/* Blue sidebar */
-.recycle-sidebar {
-  width: 150px;
+/* Embedded Recycle Bin */
+
+.recycle-body iframe {
+  display: block;
+  width: 100%;
   height: 100%;
-  flex-shrink: 0;
-  background: #d6e3f4;
-  border-right: 1px solid #a5bad4;
-  padding: 12px 8px;
-  box-sizing: border-box;
+  border: none;
 }
 
-/* Sidebar heading */
-.recycle-sidebar-title {
-  font-size: 12px;
-  color: #315b8a;
-  margin-bottom: 12px;
-}
+/* Mobile Adjustments */
 
-/* Sidebar text */
-.recycle-sidebar p {
-  font-size: 11px;
-  color: #496f96;
-  margin: 0;
-}
-
-/* File area */
-.recycle-files {
-  flex: 1;
-  min-width: 0;
-  height: 100%;
-  padding: 12px;
-  overflow-y: auto;
-  background: #ece9d8;
-  box-sizing: border-box;
-}
-
-/* Individual text files */
-.recycle-files .file {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  margin-bottom: 12px;
-}
-
-/* File icons */
-.recycle-files .file img {
-  width: 16px;
-  height: 16px;
-  flex-shrink: 0;
-}
-
-/* File names */
-.recycle-files .file span {
-  font-size: 11px;
-  color: #000;
-}
-
-/* Mobile adjustments */
 @media (max-width: 768px) {
+
   .recycle-window {
     width: 90vw;
-    height: 360px;
-    max-height: 75vh;
+    height: 65vh;
+    max-width: 90vw;
+    max-height: 85vh;
   }
 
-  .recycle-sidebar {
-    width: 95px;
-  }
-
-  .recycle-files {
-    padding: 10px;
-  }
 }
 
 /* =============================
