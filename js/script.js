@@ -706,9 +706,9 @@ function openPodPlayer({ fileName, provider, videoId, orientation }) {
   delete win.dataset.restoreWidth;
   delete win.dataset.restoreHeight;
 
-/* Set Video Orientation */
+  /* Set Video Orientation */
 
-win.classList.toggle('portrait', orientation === 'portrait');
+  win.classList.toggle('portrait', orientation === 'portrait');
 
   /* Update Title and Video */
 
@@ -720,27 +720,28 @@ win.classList.toggle('portrait', orientation === 'portrait');
 
   openWindow('podplayerWindow');
 
- /* Position PodPlayer */
+  /* Position PodPlayer */
 
-const playerRect = win.getBoundingClientRect();
-const bounds = getDesktopBounds();
+  const playerRect = win.getBoundingClientRect();
+  const bounds = getDesktopBounds();
 
-const availableWidth = bounds.right - bounds.left;
-const availableHeight = bounds.bottom - bounds.top;
+  const availableWidth = bounds.right - bounds.left;
+  const availableHeight = bounds.bottom - bounds.top;
 
-const isMobile = window.innerWidth <= 768;
+  const isMobile = window.innerWidth <= 768;
 
-const left = bounds.left +
-  Math.max(0, availableWidth - playerRect.width) *
-  (isMobile ? 0.5 : 0.85);
+  const left = bounds.left +
+    Math.max(0, availableWidth - playerRect.width) *
+    (isMobile ? 0.5 : 0.85);
 
-const top = bounds.top +
-  Math.max(0, availableHeight - playerRect.height) *
-  (isMobile ? 0.5 : 0.35);
+  const top = bounds.top +
+    Math.max(0, availableHeight - playerRect.height) *
+    (isMobile ? 0.5 : 0.35);
 
-win.style.left = `${left}px`;
-win.style.top = `${top}px`;
+  win.style.left = `${left}px`;
+  win.style.top = `${top}px`;
 }
+
 
 /* ===========================================
    PodPlayer - File Explorer Communication
