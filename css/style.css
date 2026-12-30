@@ -718,8 +718,8 @@ html, body {
    ============================= */
 
 .gaming-window {
-  width: 280px;
-  height: 440px;
+  width: 300px;
+  height: 460px;
   max-width: calc(100vw - 16px);
   max-height: calc(100vh - 44px);
 }
