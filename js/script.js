@@ -401,13 +401,6 @@ document.querySelectorAll('.window').forEach(win => {
   if (handle) makeDraggable(win, handle);
 });
 
-/*************** Contact links: fake “visited” behavior ***************/
-document.querySelectorAll('#contactWindow .contact-link').forEach(link => {
-  link.addEventListener('click', () => {
-    link.classList.add('visited'); // triggers purple in CSS
-  });
-});
-
 /* =============================
    Desktop Window Boundaries
    ============================= */
