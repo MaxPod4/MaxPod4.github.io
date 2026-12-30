@@ -156,8 +156,8 @@ function isGamingVisible() {
 
   if (!desktopWindow) return true;
 
-  return !desktopWindow.hidden &&
-    !desktopWindow.classList.contains('minimized');
+  return !desktopWindow.hidden ||
+    desktopWindow.classList.contains('minimized');
 }
 
 function advanceXP() {
