@@ -1,0 +1,59 @@
+/* ===========================================
+   01. Email Contact
+   =========================================== */
+
+.email-contact {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  margin-top: 24px;
+}
+
+.email-copy {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  max-width: 100%;
+  padding: 0;
+  background: none;
+  border: none;
+  font-family: var(--font-body);
+  font-size: 16px;
+  font-weight: 500;
+  color: #496F96;
+  text-align: left;
+  cursor: pointer;
+}
+
+.email-copy img {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+}
+
+.email-copy span {
+  overflow-wrap: anywhere;
+}
+
+.email-copy:hover {
+  color: #3B5D7E;
+  text-decoration: underline;
+}
+
+
+/* ===========================================
+   02. Clipboard Feedback
+   =========================================== */
+
+.email-feedback {
+  font-family: var(--font-body);
+  font-size: 12px;
+  color: #777777;
+  margin-left: 28px;
+}
+
+.email-feedback.copied {
+  color: #52934F;
+  font-weight: 500;
+}
