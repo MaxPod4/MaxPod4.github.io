@@ -1,0 +1,43 @@
+/* ===========================================
+   00. Typography
+   =========================================== */
+
+body {
+  font-family: var(--font-body);
+  font-weight: 400;
+}
+
+/* ===========================================
+   01. Base Layout
+   =========================================== */
+
+body {
+  margin: 0;
+  background: #ece9d8;
+}
+
+.gaming-app {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 8px;
+}
+
+/* ===========================================
+   02. Skill Animation
+   =========================================== */
+
+.skill-animation {
+  width: 256px;
+  max-width: 100%;
+  aspect-ratio: 1 / 1;
+  background: #000000;
+  overflow: hidden;
+}
+
+.skill-animation video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
