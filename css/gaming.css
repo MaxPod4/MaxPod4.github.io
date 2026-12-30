@@ -22,8 +22,14 @@ body {
    01. Base Layout
    =========================================== */
 
+html,
 body {
+  height: 100%;
   margin: 0;
+  overflow: hidden;
+}
+
+body {
   background: #ece9d8;
   color: #333333;
 }
@@ -32,17 +38,12 @@ body {
   display: flex;
   flex-direction: column;
   gap: 8px;
-  width: 256px;
-  max-width: 100%;
+  width: 100%;
+  max-width: 272px;
+  height: 100%;
   padding: 8px;
   margin: 0 auto;
-  box-sizing: content-box;
-}
-
-@media (max-width: 272px) {
-  .gaming-app {
-    width: auto;
-  }
+  box-sizing: border-box;
 }
 
 /* ===========================================
@@ -184,6 +185,7 @@ body {
   align-items: center;
   gap: 6px;
   padding: 6px 8px;
+  margin-top: auto;
   border-top: 1px solid #7f9db9;
   font-size: 10px;
 }
