@@ -144,10 +144,21 @@ skillButtons.forEach(button => {
 });
 
 /* ===========================================
-   07. XP Timer
+   07. XP Timer and Window Visibility
    =========================================== */
 
 let lastUpdate = performance.now();
+
+function isGamingVisible() {
+  if (document.hidden) return false;
+
+  const desktopWindow = window.frameElement?.closest('.window');
+
+  if (!desktopWindow) return true;
+
+  return !desktopWindow.hidden &&
+    !desktopWindow.classList.contains('minimized');
+}
 
 function advanceXP() {
   const now = performance.now();
@@ -155,13 +166,25 @@ function advanceXP() {
 
   lastUpdate = now;
 
-  if (!document.hidden) {
+  if (isGamingVisible()) {
+    if (skillVideo.paused) {
+      skillVideo.play().catch(() => {});
+    }
+
     gainXP(elapsed);
+  } else {
+    if (!skillVideo.paused) {
+      skillVideo.pause();
+    }
   }
 }
 
 document.addEventListener('visibilitychange', () => {
   lastUpdate = performance.now();
+
+  if (!isGamingVisible()) {
+    skillVideo.pause();
+  }
 });
 
 setInterval(advanceXP, 100);
