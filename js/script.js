@@ -303,6 +303,9 @@ win.querySelectorAll('.close-btn').forEach(btn => {
       // Don't maximize when double-clicking window controls
       if (e.target.closest('button, .title-bar-controls')) return;
 
+      // Only maximize windows with a maximize button
+      if (!win.querySelector('.max-btn')) return;
+
       toggleMaximize(win);
     });
   }
