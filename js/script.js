@@ -528,8 +528,8 @@ function makeResizable(win) {
   });
 }
 
-// Enable resizing for all windows except Gaming and Contact
-document.querySelectorAll('.window:not(#gamingWindow):not(#contactWindow)')
+// Enable resizing for all windows except Gaming
+document.querySelectorAll('.window:not(#gamingWindow)')
   .forEach(makeResizable);
 
 /* =======================
