@@ -421,6 +421,62 @@ function getDesktopBounds() {
   };
 }
 
+/* ===========================================
+   Default Window Positioning
+   =========================================== */
+
+function positionWindow(win) {
+  const bounds = getDesktopBounds();
+  const rect = win.getBoundingClientRect();
+
+  const availableWidth = bounds.right - bounds.left;
+  const availableHeight = bounds.bottom - bounds.top;
+
+  const freeWidth = Math.max(0, availableWidth - rect.width);
+  const freeHeight = Math.max(0, availableHeight - rect.height);
+
+  const isMobile = window.innerWidth <= 768;
+
+  // Default centered position
+  let left = bounds.left + freeWidth * 0.5;
+  let top = bounds.top + freeHeight * 0.5;
+
+  if (!isMobile) {
+    switch (win.id) {
+
+      // MP4 — Left of center
+      case 'mp4Window':
+        left = bounds.left + freeWidth * 0.05;
+        break;
+
+      // PodPlayer — Upper right
+      case 'podplayerWindow':
+        left = bounds.left + freeWidth * 0.95;
+        top = bounds.top;
+        break;
+
+      // Recycle Bin — Upper left
+      case 'recycleWindow':
+        left = bounds.left;
+        top = bounds.top;
+        break;
+
+      // Gaming — Upper right
+      case 'gamingWindow':
+        left = bounds.right - rect.width;
+        top = bounds.top;
+        break;
+    }
+  }
+
+  // Keep windows within desktop boundaries
+  left = Math.max(bounds.left, Math.min(left, bounds.right - rect.width));
+  top = Math.max(bounds.top, Math.min(top, bounds.bottom - rect.height));
+
+  win.style.left = `${left}px`;
+  win.style.top = `${top}px`;
+}
+
 /* =============================
    Window Resizing
    ============================= */
