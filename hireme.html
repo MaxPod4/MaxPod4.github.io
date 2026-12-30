@@ -8,6 +8,7 @@
   <!-- PodOS Typography System -->
   <link rel="stylesheet" href="css/fonts.css" />
   <link rel="stylesheet" href="css/hireme.css?v=2" />
+  <link rel="stylesheet" href="css/clipboard.css" />
 </head>
 
 <body>
@@ -75,16 +76,24 @@
           to final delivery.
         </p>
 
-        <h3>Let's Collaborate</h3>
+         <h3>Let's Collaborate</h3>
 
         <p>
           Have a project in mind? I'd love to hear about it.
         </p>
 
+        <!-- Email Contact -->
+        <div class="email-contact">
+          <button type="button" class="email-copy" data-copy-email="maxpodhaisky@gmail.com">
+            <img src="images/contact-icon.png" alt="">
+            <span>maxpodhaisky@gmail.com</span>
+          </button>
+          <span class="email-feedback" aria-live="polite">Click to copy email address</span>
+        </div>
+
       </div>
 
     </section>
-
 
     <!-- ===========================================
          04. Portrait Photography
@@ -226,15 +235,12 @@
   </div>
 
 
-  <!-- ===========================================
+ <!-- ===========================================
        08. Scripts
        =========================================== -->
 
   <script src="js/hireme.js"></script>
+  <script src="js/clipboard.js"></script>
 
-</body>
-</html>
-      
-  <script src="js/hireme.js"></script>
 </body>
 </html>
