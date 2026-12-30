@@ -99,6 +99,12 @@ body {
   border-color: #496F96;
 }
 
+.skill-button.maxed {
+  background: #fff4d0;
+  border-color: #c9a227;
+  color: #806000;
+}
+
 .skill-icon {
   font-size: 20px;
   line-height: 1.2;
@@ -156,6 +162,11 @@ body {
   width: 0%;
   height: 100%;
   background: #52934F;
+  transition: width 0.1s linear;
+}
+
+#xp-fill.maxed {
+  background: #d4af37;
 }
 
 #xp-percent {
