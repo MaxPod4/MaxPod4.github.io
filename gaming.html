@@ -10,17 +10,69 @@
 </head>
 <body>
 
-  <!-- ===========================================
-       01. Skill Animation
-       =========================================== -->
-
   <main class="gaming-app">
+
+    <!-- ===========================================
+         01. Skill Animation
+         =========================================== -->
 
     <div class="skill-animation">
       <video id="skill-video" autoplay loop muted playsinline>
         <source src="videos/woodcutting.mp4" type="video/mp4">
       </video>
     </div>
+
+    <!-- ===========================================
+         02. Skill Selection
+         =========================================== -->
+
+    <div class="skill-selection">
+
+      <button type="button" class="skill-button active" data-skill="woodcutting" aria-label="Woodcutting">
+        <span class="skill-icon">🪓</span>
+        <span class="skill-level">1</span>
+      </button>
+
+      <button type="button" class="skill-button" data-skill="fishing" aria-label="Fishing">
+        <span class="skill-icon">🐟</span>
+        <span class="skill-level">1</span>
+      </button>
+
+      <button type="button" class="skill-button" data-skill="mining" aria-label="Mining">
+        <span class="skill-icon">⛏️</span>
+        <span class="skill-level">1</span>
+      </button>
+
+    </div>
+
+    <!-- ===========================================
+         03. Skill Progress
+         =========================================== -->
+
+    <div class="skill-progress">
+
+      <div class="skill-info">
+        <span id="skill-name">Woodcutting</span>
+        <span id="current-level">Lvl. 1</span>
+      </div>
+
+      <div class="xp-row">
+        <div class="xp-track">
+          <div id="xp-fill"></div>
+        </div>
+        <span id="xp-percent">0%</span>
+      </div>
+
+    </div>
+
+    <!-- ===========================================
+         04. Status Bar
+         =========================================== -->
+
+    <footer class="status-bar">
+      <span class="status-dot"></span>
+      <span id="skill-status">Grinding XP...</span>
+    </footer>
 
   </main>
 
