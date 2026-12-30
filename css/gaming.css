@@ -7,6 +7,17 @@ body {
   font-weight: 400;
 }
 
+.skill-button {
+  font-family: var(--font-body);
+}
+
+.skill-level,
+#current-level,
+#xp-percent,
+.status-bar {
+  font-family: var(--font-system);
+}
+
 /* ===========================================
    01. Base Layout
    =========================================== */
@@ -14,13 +25,24 @@ body {
 body {
   margin: 0;
   background: #ece9d8;
+  color: #333333;
 }
 
 .gaming-app {
   display: flex;
   flex-direction: column;
-  align-items: center;
+  gap: 8px;
+  width: 256px;
+  max-width: 100%;
   padding: 8px;
+  margin: 0 auto;
+  box-sizing: content-box;
+}
+
+@media (max-width: 272px) {
+  .gaming-app {
+    width: auto;
+  }
 }
 
 /* ===========================================
@@ -28,8 +50,7 @@ body {
    =========================================== */
 
 .skill-animation {
-  width: 256px;
-  max-width: 100%;
+  width: 100%;
   aspect-ratio: 1 / 1;
   background: #000000;
   overflow: hidden;
@@ -40,4 +61,122 @@ body {
   width: 100%;
   height: 100%;
   object-fit: cover;
+}
+
+/* ===========================================
+   03. Skill Selection
+   =========================================== */
+
+.skill-selection {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.skill-button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 6px;
+  background: #ffffff;
+  border: 1px solid #7f9db9;
+  border-radius: 6px;
+  color: #333333;
+  cursor: pointer;
+}
+
+.skill-button:hover {
+  background: #eaf0f6;
+}
+
+.skill-button.active {
+  background: #d5e4f2;
+  border-color: #496F96;
+}
+
+.skill-icon {
+  font-size: 24px;
+  line-height: 1.2;
+}
+
+.skill-level {
+  font-size: 12px;
+  font-weight: 700;
+}
+
+/* ===========================================
+   04. Skill Progress
+   =========================================== */
+
+.skill-progress {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 10px;
+  background: #ffffff;
+  border: 1px solid #7f9db9;
+  border-radius: 6px;
+}
+
+.skill-info {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+#skill-name {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+#current-level {
+  font-size: 11px;
+}
+
+.xp-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.xp-track {
+  flex: 1;
+  height: 10px;
+  background: #e5e5e5;
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+#xp-fill {
+  width: 0%;
+  height: 100%;
+  background: #52934F;
+}
+
+#xp-percent {
+  font-size: 10px;
+  min-width: 30px;
+  text-align: right;
+}
+
+/* ===========================================
+   05. Status Bar
+   =========================================== */
+
+.status-bar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 8px;
+  border-top: 1px solid #7f9db9;
+  font-size: 10px;
+}
+
+.status-dot {
+  width: 7px;
+  height: 7px;
+  background: #52934F;
+  border-radius: 50%;
 }
