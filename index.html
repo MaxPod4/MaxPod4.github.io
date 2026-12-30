@@ -424,23 +424,29 @@
   </div>
 </div>
 
-<!-- 🎮 Gaming – XP GIF Popup -->
-<div class="window" id="gamingWindow" hidden>
+<!-- =============================
+    🎮 Gaming Window
+     ============================= -->
+    
+<div class="window gaming-window" id="gamingWindow" hidden>
   <div class="title-bar" data-drag-handle>
     <div class="title-bar-text">
-      <img src="images/gaming-icon.png" alt="Gaming Icon">
-      Gaming
+      <img src="images/gaming-icon.png" alt="">
+      <span>Gaming</span>
     </div>
+
     <div class="title-bar-controls">
-      <!-- Just a close button for this one -->
       <button class="close-btn"></button>
     </div>
   </div>
 
-  <div class="window-body gif-window">
-    <div class="gif-container">
-      <img src="images/gaming-loop.gif" alt="Gaming Preview">
-    </div>
+  <div class="window-body gaming-body">
+    <iframe
+      id="gamingFrame"
+      title="Gaming"
+      data-src="gaming.html"
+      loading="lazy">
+    </iframe>
   </div>
 </div>
     
