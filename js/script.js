@@ -208,13 +208,6 @@ function openWindow(id) {
   // Create taskbar button
   createTaskbarButton(win);
   updateTaskbarActive();
-
-  // Reset contact link visited state
-  if (id === 'contactWindow') {
-    win.querySelectorAll('.contact-link').forEach(link => {
-      link.classList.remove('visited');
-    });
-  }
 }
 
 function closeWindow(win) {
