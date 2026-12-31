@@ -433,31 +433,47 @@ function positionWindow(win) {
   let top = bounds.top + freeHeight * 0.5;
 
   if (!isMobile) {
+
+    // Reference dimensions of main content windows
+    const mainWidth = window.innerWidth * 0.75;
+    const mainHeight = window.innerHeight * 0.80;
+
+    const mainLeft = bounds.left + (availableWidth - mainWidth) / 2;
+    const mainTop = bounds.top + (availableHeight - mainHeight) / 2;
+    const mainRight = mainLeft + mainWidth;
+
+    // Reserve space for desktop icons
+    const iconClearance = 120;
+
     switch (win.id) {
 
-      // MP4 — Left of center
+      // MP4 — Overlapping the left edge
       case 'mp4Window':
-        left = bounds.left + freeWidth * 0.05;
+        left = mainLeft - 120;
+        top = mainTop + mainHeight * 0.30;
         break;
 
-      // PodPlayer — Upper right
+      // PodPlayer — Above and slightly right of center
       case 'podplayerWindow':
-        left = bounds.left + freeWidth * 0.95;
-        top = bounds.top;
+        left = mainLeft + mainWidth * 0.49;
+        top = mainTop - 100;
         break;
 
-      // Recycle Bin — Upper left
+      // Recycle Bin — Above the left side
       case 'recycleWindow':
-        left = bounds.left;
-        top = bounds.top;
+        left = mainLeft + 95;
+        top = mainTop - 64;
         break;
 
-      // Gaming — Upper right
+      // Gaming — Straddling the right edge
       case 'gamingWindow':
-        left = bounds.right - rect.width;
-        top = bounds.top;
+        left = mainRight - rect.width * 0.5;
+        top = mainTop + (mainHeight - rect.height) / 2;
         break;
     }
+
+    // Prevent windows from covering desktop icons
+    left = Math.max(iconClearance, left);
   }
 
   // Keep windows within desktop boundaries
