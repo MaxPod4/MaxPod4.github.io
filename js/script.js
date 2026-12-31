@@ -447,26 +447,26 @@ function positionWindow(win) {
 
      switch (win.id) {
 
-      // About Me — Default center
+       // About Me — First cascade
       case 'userWindow':
+        left -= 32;
+        top -= 64;
         break;
 
-      // Portfolio — First cascade
+      // Portfolio — Second cascade
       case 'portfolioWindow':
+        left -= 16;
+        top -= 32;
+        break;
+
+      // JPG — Default center
+      case 'jpgWindow':
+        break;
+
+      // Hire Me — Final cascade
+      case 'hireWindow':
         left += 16;
         top += 32;
-        break;
-
-      // JPG — Second cascade
-      case 'jpgWindow':
-        left += 32;
-        top += 64;
-        break;
-
-      // Hire Me — Third cascade
-      case 'hireWindow':
-        left += 48;
-        top += 96;
         break;
 
       // MP4 — Overlapping the left edge
