@@ -445,7 +445,29 @@ function positionWindow(win) {
     // Reserve space for desktop icons
     const iconClearance = 120;
 
-    switch (win.id) {
+     switch (win.id) {
+
+      // About Me — Default center
+      case 'userWindow':
+        break;
+
+      // Portfolio — First cascade
+      case 'portfolioWindow':
+        left += 16;
+        top += 32;
+        break;
+
+      // JPG — Second cascade
+      case 'jpgWindow':
+        left += 32;
+        top += 64;
+        break;
+
+      // Hire Me — Third cascade
+      case 'hireWindow':
+        left += 48;
+        top += 96;
+        break;
 
       // MP4 — Overlapping the left edge
       case 'mp4Window':
