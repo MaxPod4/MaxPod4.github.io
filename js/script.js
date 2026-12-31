@@ -250,10 +250,33 @@ win.classList.remove('minimized', 'maximized');
 document.querySelectorAll('.window').forEach(win => {
 
   // Bring window to front when interacting
-  win.addEventListener('mousedown', () => {
-  win.style.zIndex = String(nextZ());
-  updateTaskbarActive();
-});
+  function bringToFront() {
+    if (win.hidden || win.classList.contains('minimized')) return;
+
+    win.style.zIndex = String(nextZ());
+    updateTaskbarActive();
+  }
+
+  win.addEventListener('pointerdown', bringToFront);
+
+  // Bring window to front when interacting inside an iframe
+  win.querySelectorAll('iframe').forEach(iframe => {
+
+    function attachIframeFocus() {
+      try {
+        const iframeDoc = iframe.contentDocument;
+
+        if (iframeDoc) {
+          iframeDoc.addEventListener('pointerdown', bringToFront, true);
+        }
+      } catch {
+        // External iframe content cannot be accessed
+      }
+    }
+
+    iframe.addEventListener('load', attachIframeFocus);
+    attachIframeFocus();
+  });
 
   // Close buttons
 win.querySelectorAll('.close-btn').forEach(btn => {
