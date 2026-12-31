@@ -191,17 +191,8 @@ function openWindow(id) {
 
   win.removeAttribute('hidden');
 
-  // Center-ish when opened
-  const vw = window.innerWidth;
-  const vh = window.innerHeight;
-
-  const rect = win.getBoundingClientRect();
-
-  const left = Math.max(8, (vw - rect.width) / 2);
-  const top = Math.max(8, (vh - rect.height) / 3);
-
-  win.style.left = `${left}px`;
-  win.style.top = `${top}px`;
+  // Set default window position
+  positionWindow(win);
 
   win.style.zIndex = String(nextZ());
 
